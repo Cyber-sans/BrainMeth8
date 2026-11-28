@@ -41,6 +41,10 @@ assert worldedit.is_file(), "WorldEdit missing from runtime"
 assert b'file = "mods/worldedit.pw.toml"' in index
 info = tomllib.loads(worldedit.read_text())
 assert info["side"] == "server" and info["filename"] == "worldedit-mod-7.3.8.jar"
+pearl = root / "mods/enderpearl-chunkload.pw.toml"
+assert pearl.is_file(), "EnderPearl Chunkload missing from runtime"
+assert b'file = "mods/enderpearl-chunkload.pw.toml"' in index
+assert tomllib.loads(pearl.read_text())["side"] == "server", "EnderPearl Chunkload must be server-only"
 assert info["download"]["hash-format"] == "sha512"
 assert info["update"]["modrinth"]["version"] == "WTAFvuRx"
 PY
@@ -74,7 +78,7 @@ python3 scripts/verify-wither-reincarnated.py
 python3 - <<'PY'
 import ast
 from pathlib import Path
-for name in ("prepare-pack-v5.py", "configure-automodpack.py", "stage-client-mods.py", "stage-client-resourcepacks.py", "prepare-audio-mods.py", "prepare-qol-mods.py", "prepare-ui-mods.py", "prepare-falling-leaves.py", "prepare-client-extras.py", "prepare-effectual.py", "prepare-particle-rain.py", "prepare-no-chat-restrictions.py", "disable-minecart-speed.py", "prepare-collectibles.py", "lock-collectibles.py", "verify-collectibles.py", "verify-client-groups.py", "verify-resource-packs.py", "verify-lobby.py", "prepare-brainmeth-core.py", "prepare-worldedit.py", "install-antixray.py", "install-rei-server.py", "install-naturalist-lag-fix.py", "install-motdoftheday.py", "discord-motd.py", "configure-bountiful.py", "verify-bounties.py", "verify-launch.py", "verify-lobby.py"):
+for name in ("prepare-pack-v5.py", "configure-automodpack.py", "stage-client-mods.py", "stage-client-resourcepacks.py", "prepare-audio-mods.py", "prepare-qol-mods.py", "prepare-ui-mods.py", "prepare-falling-leaves.py", "prepare-client-extras.py", "prepare-effectual.py", "prepare-particle-rain.py", "prepare-no-chat-restrictions.py", "disable-minecart-speed.py", "prepare-collectibles.py", "lock-collectibles.py", "verify-collectibles.py", "verify-client-groups.py", "verify-resource-packs.py", "verify-lobby.py", "prepare-brainmeth-core.py", "prepare-worldedit.py", "prepare-pearl-chunkload.py", "install-antixray.py", "install-rei-server.py", "install-naturalist-lag-fix.py", "install-motdoftheday.py", "discord-motd.py", "configure-bountiful.py", "verify-bounties.py", "verify-launch.py", "verify-lobby.py"):
     ast.parse((Path("scripts") / name).read_text(encoding="utf-8"))
 PY
 docker compose config -q

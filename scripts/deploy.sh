@@ -30,6 +30,8 @@ python3 ./scripts/prepare-collectibles.py --runtime-root "$ROOT/.pack-runtime"
 python3 ./scripts/prepare-brainmeth-core.py --runtime-root "$ROOT/.pack-runtime" --jar "$ROOT/server-mods/brainmeth-core.jar"
 # Operator-only WorldEdit; pinned NeoForge 1.21.1 build, server-side only.
 python3 ./scripts/prepare-worldedit.py --runtime-root "$ROOT/.pack-runtime"
+# Backport 1.21.2+ pearl chunk loading: thrown pearls keep their chunk loaded in flight. Server-only.
+python3 ./scripts/prepare-pearl-chunkload.py --runtime-root "$ROOT/.pack-runtime"
 # Pinned MIT Orbital Railgun fork: both client/server, one-block-only impact.
 python3 ./scripts/prepare-precision-railgun.py --runtime-root "$ROOT/.pack-runtime" --jar "$ROOT/server-mods/brainmeth-precision-railgun.jar"
 # Generated Packwiz metadata can inherit a restrictive umask (e.g. 0600).
