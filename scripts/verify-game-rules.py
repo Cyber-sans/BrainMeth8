@@ -78,7 +78,9 @@ for rel in dnt_loot[:3]:
     assert "minecraft:shulker_shell" in json.dumps(read(rel)), rel
 assert read("data/minecraft/tags/function/load.json")["values"] == ["brainmeth:load"]
 load_commands = [line.strip() for line in (root / "data/brainmeth/function/load.mcfunction").read_text().splitlines() if line.strip() and not line.lstrip().startswith("#")]
-assert load_commands == ["gamerule doInsomnia false", "function brainmeth:lobby/init"], load_commands
+assert load_commands == ["gamerule doInsomnia false", "function brainmeth:lobby/init", "function brainmeth:golems/buff"], load_commands
+for name in ("buff", "apply"):
+    assert (root / f"data/brainmeth/function/golems/{name}.mcfunction").is_file(), name
 assert read("data/minecraft/tags/function/tick.json")["values"] == ["brainmeth:lobby/tick"]
 lobby = root / "data/brainmeth/function/lobby"
 for name in ("init", "build", "tick", "locked", "start", "countdown_begin",
