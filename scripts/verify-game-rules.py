@@ -15,7 +15,7 @@ assert mending["slots"] == ["any"]
 allowed = read("data/brainmeth/tags/item/mending_allowed.json")["values"]
 expected = {f"minecraft:netherite_{n}" for n in ("helmet", "chestplate", "leggings", "boots", "sword", "pickaxe", "axe", "shovel", "hoe")}
 expected |= {f"deeperdarker:warden_{n}" for n in ("helmet", "chestplate", "leggings", "boots", "sword", "pickaxe", "axe", "shovel", "hoe")}
-expected.add("minecraft:trident")
+expected |= {"minecraft:trident", "deeperdarker:sonorous_staff", "raidsenhanced:zapper_staff", "bosses_of_mass_destruction:earthdive_spear"}
 assert set(allowed) == expected and len(allowed) == len(expected), allowed
 
 # Unbreaking is otherwise vanilla 1.21.1; Elytra is the sole excluded vanilla item.

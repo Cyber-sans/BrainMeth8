@@ -24,7 +24,7 @@ PROJECT_ID = 1577510
 FILE_ID = 8269154
 FILENAME = "enderpearlchunkload-1.21.1-1.6.0.jar"
 URL = f"https://mediafilez.forgecdn.net/files/{FILE_ID // 1000}/{FILE_ID % 1000}/{FILENAME}"
-PINNED_SHA512 = ""  # fill in after the first successful deploy (printed below)
+PINNED_SHA512 = "9b202c4ef8f9f235523350fbedb2ad833779a2c27f99c5b7e88db349caa220a464818bbd269a840c91ebe45898ef9d5633e7243b984c9b270c31ef642f07394a"
 META_NAME = "enderpearl-chunkload.pw.toml"
 
 
