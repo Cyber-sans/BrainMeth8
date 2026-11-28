@@ -51,4 +51,6 @@ with zipfile.ZipFile(jar) as archive:
         sys.exit("Missing client red sky mixin registration")
     if "dev/cybersans/brainmeth/mixin/BrainmethRedSkyMixin.class" not in archive.namelist():
         sys.exit("Missing compiled client red sky mixin")
+    if "dev/cybersans/brainmeth/BrainmethPearlLoader.class" not in archive.namelist():
+        sys.exit("Missing charged pearl chunk loader")
 print(f"PASS: NeoForge mod descriptor and Java entrypoint verified: {jar}")
