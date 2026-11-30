@@ -9,3 +9,9 @@ enableServerGeneration = true
 [common.worldGenerator]
 enableDistantGeneration = true
 distantGeneratorMode = "INTERNAL_SERVER"
+
+# Cap DH background work so LOD/chunk building can't starve the server tick
+# (observed: DH-Chunk + 3x DH-LOD threads using ~3 cores, P99 tick 60 ms).
+[common.multiThreading]
+numberOfThreads = 1
+threadRunTimeRatio = "0.5"
