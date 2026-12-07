@@ -165,15 +165,6 @@ public final class BrainmethLegendaries {
         target.addEffect(new MobEffectInstance(MobEffects.LEVITATION, BATH_LEVITATION_TICKS, 0));
     }
 
-    /** Sneak + use drinks the Bathwater instead of throwing it. */
-    private static boolean drinkBathwater(ServerPlayer player, ItemStack held) {
-        if (!player.isShiftKeyDown()) return false;
-        bathe(player);
-        player.level().playSound(null, player.blockPosition(), SoundEvents.GENERIC_DRINK, SoundSource.PLAYERS, 1.0F, 1.0F);
-        if (!player.getAbilities().instabuild) held.shrink(1);
-        return true;
-    }
-
     // ---- STD --------------------------------------------------------------------
 
     private static void infect(LivingEntity target) {
@@ -223,7 +214,7 @@ public final class BrainmethLegendaries {
         if (left > 0) PacketDistributor.sendToPlayer(player, new StiffNeck((int) Math.min(NECK_MILLIS, left)));
     }
 
-    // ---- Use handlers: Rocket, Bathwater, Tome of Repetition ----------------------
+    // ---- Use handlers: Rocket, Tome of Repetition -----------------------------------
 
     @SubscribeEvent
     public static void onUseItem(PlayerInteractEvent.RightClickItem event) {
@@ -235,11 +226,6 @@ public final class BrainmethLegendaries {
             event.setCanceled(true);
             event.setCancellationResult(InteractionResult.SUCCESS);
             launchRocket(player, level, held);
-        } else if (kind.equals("gamer_girl_bathwater") && held.is(Items.SPLASH_POTION)) {
-            if (drinkBathwater(player, held)) {
-                event.setCanceled(true);
-                event.setCancellationResult(InteractionResult.SUCCESS);
-            }
         } else if (kind.equals("tome_of_repetition") && held.is(Items.WRITTEN_BOOK)) {
             // Do not cancel: the client must open the book. Closing it is reported by BrainmethTomesClient.
             openedRepetition.put(player.getUUID(), level.getGameTime());
