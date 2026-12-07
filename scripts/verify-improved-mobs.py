@@ -15,7 +15,7 @@ with (root / "rules/server-config/improvedmobs/common.toml").open("rb") as f:
 assert set(cfg) == {"general", "features", "ai", "equipment"}, set(cfg)
 assert cfg["general"] == {"Difficulty Increase": ["0;min(difficulty + 0.05, 200)", "200;min(difficulty, 200)" ]}
 assert cfg["features"] == {"Feature Blacklist": ["BLOCKBREAK", "STEAL"]}, cfg["features"]
-assert cfg["ai"] == {"TNT Block Destruction": False, "Neutral Aggressive Chance": "0"}, cfg["ai"]
+assert cfg["ai"] == {"TNT Block Destruction": False, "Neutral Aggressive Chance": "0.005"}, cfg["ai"]
 eq = cfg["equipment"]
 assert eq["Equipment Chance"] == "0.1 + min(difficulty * 0.3 / 200, 0.3)"
 assert eq["Additional Equipment Chance"] == "0.2 + min(difficulty * 0.2 / 200, 0.2)"
@@ -46,4 +46,4 @@ assert "improved-mobs" in sides["server"]
 deploy = (root / "scripts/deploy.sh").read_text()
 assert 'IMPROVED_MOBS_CONFIG_DEST="$DATA_DIR/config/improvedmobs/common.toml"' in deploy
 assert 'cp "$IMPROVED_MOBS_CONFIG_SOURCE" "$IMPROVED_MOBS_CONFIG_DEST"' in deploy
-print("Improved Mobs validated: 0.5/day growth; 200 ceiling; 2.5x health; reduced gear; no neutral aggro; destructive additions disabled.")
+print("Improved Mobs validated: 0.5/day growth; 200 ceiling; 2.5x health; reduced gear; 0.5% neutral aggro; destructive additions disabled.")

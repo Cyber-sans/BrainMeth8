@@ -18,9 +18,9 @@
 [ai]
 # Belt-and-braces: thrown TNT must not destroy blocks.
 "TNT Block Destruction" = false
-# Neutral mobs (endermen, piglins, wolves, bees...) never turn hostile at random.
+# Neutral mobs (endermen, piglins, wolves, bees...) rarely turn hostile at random (0.5%, upstream 5%).
 # Do not use the NEUTRALAGGRO feature blacklist: that path makes them target villagers.
-"Neutral Aggressive Chance" = "0"
+"Neutral Aggressive Chance" = "0.005"
 
 [equipment]
 # These items may still exist for players; hostile mobs must not use them.
