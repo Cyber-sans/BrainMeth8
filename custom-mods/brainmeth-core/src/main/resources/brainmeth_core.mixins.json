@@ -16,6 +16,7 @@
     "BrainmethCreativeInventoryGuardMixin"
   ],
   "mixins": [
-    "BrainmethWineYearsMixin"
+    "BrainmethWineYearsMixin",
+    "BrainmethBlimpSpeedMixin"
   ]
 }

@@ -63,6 +63,8 @@ explicitly refuses `./scripts/deploy.sh prod`. Do not copy a 1.21.1 mod to 26.2.
 - **Wine:** `BrainmethWineYearsMixin` makes Let's Do Vinery 1.5.6 wine age exponentially
   (each level takes 1.5x as long as the last; Resistance VI after ~26 days of uptime).
   `BrainmethWineTooltipMixin` (client) fixes the "next upgrade" tooltip to match.
+- **Blimp:** `BrainmethBlimpSpeedMixin` halves the Raids:Enhanced player blimp's thrust,
+  so its top speed drops from ~15 to ~7.5 blocks/s. The raid boss blimp is unchanged.
 - **Legendary bounty rewards:** Gamer Girl Bathwater, Anti-Gravity Boots, Magneto
   Repulsion Device, Thor's Hammer, Splash Potion of STD, Captain America's Shield,
   The Fucking Sun, Splash Potion of a Really Stiff Neck (x3), A Rocket (x5),

@@ -60,6 +60,8 @@ with zipfile.ZipFile(jar) as archive:
     mixin_config = json.loads(archive.read(mixins))
     if "BrainmethWineYearsMixin" not in mixin_config.get("mixins", []):
         sys.exit("Exponential wine aging mixin is not registered")
+    if "BrainmethBlimpSpeedMixin" not in mixin_config.get("mixins", []):
+        sys.exit("Blimp half-speed mixin is not registered")
     if "BrainmethWineTooltipMixin" not in mixin_config.get("client", []):
         sys.exit("Wine tooltip mixin is not registered")
 print(f"PASS: NeoForge mod descriptor and Java entrypoint verified: {jar}")
