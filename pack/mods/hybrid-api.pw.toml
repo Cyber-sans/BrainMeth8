@@ -1,0 +1,13 @@
+name = "Hybrid API [HAPI]"
+filename = "hapi-neoforge-1.21.1-1.2.0.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/yv9f5EAG/versions/TlIPCNXv/hapi-neoforge-1.21.1-1.2.0.jar"
+hash-format = "sha1"
+hash = "019a67c180ecd3eab924cbbc7d9f089541ffdf9f"
+
+[update]
+[update.modrinth]
+mod-id = "yv9f5EAG"
+version = "TlIPCNXv"

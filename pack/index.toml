@@ -304,6 +304,11 @@ hash = "10a97be2f151991884866d6d65ec5582945c533e64b1c09d1e949e736321a4f4"
 metafile = true
 
 [[files]]
+file = "mods/fish-n-ships.pw.toml"
+hash = "b9172d9d32cce186152d7095972d739c0e129d446602ca0f2db4904cb5a5a726"
+metafile = true
+
+[[files]]
 file = "mods/fzzy-config.pw.toml"
 hash = "618bb672613ba1f326b8e738f3a42be89338263c977bfecd2bf79a7a1eda6de9"
 metafile = true
@@ -316,6 +321,11 @@ metafile = true
 [[files]]
 file = "mods/geophilic.pw.toml"
 hash = "e51c1f2d5f452d4bc348f032e637562bc57c8bb6d75b51beff09cfebd36c9e93"
+metafile = true
+
+[[files]]
+file = "mods/hybrid-api.pw.toml"
+hash = "f6faca4640178f0198782a657f260d7a387d72df9f0c033cac126075e90b363f"
 metafile = true
 
 [[files]]
