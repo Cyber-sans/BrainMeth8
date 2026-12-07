@@ -1,5 +1,5 @@
 {
-  "weightMult": 3.33,
+  "weightMult": 1.15,
   "content": {
     "poo": {
       "type": "command",

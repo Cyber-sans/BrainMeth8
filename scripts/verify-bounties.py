@@ -273,11 +273,11 @@ for old in ("red_savanna_grape","dark_cherry","coffee_beans","dried_oolong_tea")
 # Bountiful normalises pool entry weights by pool size and uses reward-first
 # generation. At reputation 0 its native rarity weights are COMMON=1024,
 # RARE=256 and EPIC=128 (no scaling penalty at zero reputation).
-assert com_r["weightMult"]==1 and myth_r["weightMult"]==0.16
+assert com_r["weightMult"]==1 and myth_r["weightMult"]==0.11  # keeps Mythic at ~1% after Legendary was made rarer
 # 50 regular (39 + 11 great-rebalance items) + Seal weight 5 + Dragon Egg weight 6 = 61.
-# Was 160/50 with 41 entries; raised to 3.33 (~3.2*(50/41)/(61/52)) so the
-# Legendary tier keeps its ~49% share after the 11 new entries.
-assert abs(leg_r["weightMult"]-3.33)<1e-9
+# Great rebalance: Legendary rewards made rarer, about 25% of bounty rewards
+# (was ~49% at weightMult 160/50 with 41 entries).
+assert abs(leg_r["weightMult"]-1.15)<1e-9
 assert sum(e["weightMult"] for e in leg_r["content"].values())==61
 assert (com_o["weightMult"],leg_o["weightMult"],myth_o["weightMult"])==(1,4,0.16)
 weights={
@@ -286,8 +286,8 @@ weights={
     "mythic":myth_r["weightMult"]*128*sum(e["weightMult"] for e in myth_r["content"].values())/len(myth_r["content"])
 }
 rates={tier:weight/sum(weights.values()) for tier,weight in weights.items()}
-assert 0.48<=rates["common"]<=0.51,rates
-assert 0.48<=rates["legendary"]<=0.51,rates
+assert 0.72<=rates["common"]<=0.75,rates
+assert 0.24<=rates["legendary"]<=0.26,rates
 assert 0.005<=rates["mythic"]<=0.02,rates
 # Two random loot tables; Mythic has two fixed rewards in its own Bountiful pool.
 loots=rl/"bounties/rewards"

@@ -1,37 +1,23 @@
 package dev.cybersans.brainmeth;
 
 import net.minecraft.core.component.TypedDataComponent;
-import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.ai.attributes.AttributeInstance;
-import net.minecraft.world.entity.ai.attributes.AttributeModifier;
-import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
 
 import java.lang.reflect.Method;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
 /**
- * The great rebalance pieces that live in code rather than config:
- * the blimp (happy ghast) flies at half speed, and Vinery wine ages
- * exponentially instead of linearly.
+ * The great rebalance piece that lives in code rather than config:
+ * Vinery wine ages exponentially instead of linearly.
  *
  * Wine maths: with B = yearsPerEffectLevel * daysPerYear game days (144 by
  * default, about 2 real days of uptime), level n is reached after
  * 2B(1.5^n - 1) days, so each level takes 1.5x as long as the one before.
  * Vinery is reached by reflection; the mixins only call into this class.
  */
-@EventBusSubscriber(modid = BrainmethCore.MOD_ID)
 public final class BrainmethRebalance {
-    private static final ResourceLocation HAPPY_GHAST = ResourceLocation.withDefaultNamespace("happy_ghast");
-    private static final ResourceLocation BLIMP_SLOW =
-        ResourceLocation.fromNamespaceAndPath(BrainmethCore.MOD_ID, "blimp_half_speed");
     public static final double WINE_GROWTH = 1.5;
     private static final String WINE_COMPONENT = "net.satisfy.vinery.core.component.WineYearComponent";
     private static final String WINE_YEARS = "net.satisfy.vinery.core.wine.WineYears";
@@ -39,17 +25,6 @@ public final class BrainmethRebalance {
     private static volatile Method ageDaysMethod;
 
     private BrainmethRebalance() {}
-
-    @SubscribeEvent
-    public static void onJoin(EntityJoinLevelEvent event) {
-        if (event.getLevel().isClientSide() || !(event.getEntity() instanceof LivingEntity living)) return;
-        if (!HAPPY_GHAST.equals(BuiltInRegistries.ENTITY_TYPE.getKey(living.getType()))) return;
-        AttributeInstance speed = living.getAttribute(Attributes.FLYING_SPEED);
-        if (speed != null && speed.getModifier(BLIMP_SLOW) == null) {
-            speed.addPermanentModifier(new AttributeModifier(BLIMP_SLOW, -0.5,
-                AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
-        }
-    }
 
     // ---- Exponential wine aging -------------------------------------------------
 

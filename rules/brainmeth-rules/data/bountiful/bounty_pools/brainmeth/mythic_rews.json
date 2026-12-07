@@ -1,5 +1,5 @@
 {
-  "weightMult": 0.16,
+  "weightMult": 0.11,
   "content": {
     "king_crown": {
       "type": "command",
