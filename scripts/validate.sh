@@ -49,12 +49,13 @@ assert info["download"]["hash-format"] == "sha512"
 assert info["update"]["modrinth"]["version"] == "WTAFvuRx"
 PY
 
-# Keep the DH 3.3.3 dedicated-server baseline deterministic.
+# Keep the DH 3.4.0 (config schema v6) baseline deterministic. A mismatched
+# _version makes DH reset the whole file to defaults.
 test -f pack/config/DistantHorizons.toml
-grep -q '^_version = 5$' pack/config/DistantHorizons.toml
-grep -q '^enableServerGeneration = true$' pack/config/DistantHorizons.toml
-grep -q '^enableDistantGeneration = true$' pack/config/DistantHorizons.toml
-grep -q '^distantGeneratorMode = "INTERNAL_SERVER"$' pack/config/DistantHorizons.toml
+grep -q '^_version = 6$' pack/config/DistantHorizons.toml
+grep -q '^numberOfThreads = 3$' pack/config/DistantHorizons.toml
+grep -q '^threadRunTimeRatio = "0.5"$' pack/config/DistantHorizons.toml
+grep -q '^DistantHorizons-3.4.0-' <(grep '^filename' pack/mods/distanthorizons.pw.toml | cut -d'"' -f2)
 
 grep -q '^name: brainmeth1211$' compose.yaml
 grep -q 'itzg/minecraft-server:java21' compose.yaml

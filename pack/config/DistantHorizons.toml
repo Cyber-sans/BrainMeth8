@@ -1,17 +1,18 @@
-# Brainmeth Distant Horizons baseline for DH 3.3.3 / config schema v5.
-# Generate missing distant terrain on the dedicated server and serve LODs to clients.
-# Current DH 3.3.3 keys are validated by scripts/validate.sh.
-_version = 5
-
-[server]
-enableServerGeneration = true
-
-[common.worldGenerator]
-enableDistantGeneration = true
-distantGeneratorMode = "INTERNAL_SERVER"
+# Brainmeth Distant Horizons baseline for DH 3.4.0 / config schema v6.
+# Schema v6 dropped the old enableServerGeneration / enableDistantGeneration /
+# distantGeneratorMode switches: the dedicated server now always generates and
+# serves LODs to clients (see [server] maxGenerationRequestDistance and
+# generationRequestRateLimit), with chunkGeneratorMode = "FEATURES".
+# A file whose _version does not match is reset to defaults by DH, so keep this
+# in step with the DH version. Current keys are checked by scripts/validate.sh.
+_version = 6
 
 # Cap DH background work so LOD/chunk building can't starve the server tick
 # (observed: DH-Chunk + 3x DH-LOD threads using ~3 cores, P99 tick 60 ms).
 [common.multiThreading]
 numberOfThreads = 3
 threadRunTimeRatio = "0.5"
+
+[common.worldGenerator]
+# Back off when the server is struggling.
+limitIfServerUnhealthy = true
