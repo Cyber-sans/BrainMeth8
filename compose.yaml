@@ -99,8 +99,8 @@ services:
     <<: *minecraft-common
     profiles: ["prod"]
     container_name: brainmeth1211-prod
-    # Cap the whole server at 4 cores so DH/C2ME generation + GC bursts can't peg every core.
-    cpus: 4
+    # Cap the whole server at 5 cores so DH/C2ME generation + GC bursts can't peg every core.
+    cpus: 5
     environment:
       <<: *minecraft-environment
       MOTD: "${MOTD:-Brainmeth}"
