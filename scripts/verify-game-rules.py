@@ -18,7 +18,7 @@ expected |= {f"deeperdarker:warden_{n}" for n in ("helmet", "chestplate", "leggi
 expected |= {"minecraft:trident", "deeperdarker:sonorous_staff", "raidsenhanced:zapper_staff", "bosses_of_mass_destruction:earthdive_spear"}
 assert set(allowed) == expected and len(allowed) == len(expected), allowed
 
-# Unbreaking is otherwise vanilla 1.21.1; Elytra is the sole excluded vanilla item.
+# Unbreaking is otherwise vanilla 1.21.1 (plus modded durable items); Elytra and soul elytra are excluded.
 unbreaking = read("data/minecraft/enchantment/unbreaking.json")
 assert unbreaking["supported_items"] == "#brainmeth:unbreaking_allowed"
 assert unbreaking["max_level"] == 3 and unbreaking["weight"] == 5
@@ -33,7 +33,11 @@ vanilla_durable = [
     "minecraft:brush", "minecraft:fishing_rod", "minecraft:carrot_on_a_stick",
     "minecraft:warped_fungus_on_a_stick", "minecraft:mace",
 ]
-assert durable["values"] == vanilla_durable and "minecraft:elytra" not in durable["values"]
+# Modded items that declare #minecraft:enchantable/durability (soul elytra deliberately left out).
+modded_durable = [{"id": i, "required": False} for i in (
+    "deeperdarker:sonorous_staff", "supplementaries:slingshot", "supplementaries:wrench")]
+assert durable["values"] == vanilla_durable + modded_durable, durable["values"]
+assert not any("elytra" in (v if isinstance(v, str) else v["id"]) for v in durable["values"])
 
 assert read("data/deeperdarker/recipe/soul_elytra.json") == {"neoforge:conditions": [{"type": "neoforge:false"}]}
 # Membranes should be occasional exploration loot, not renewable via the removed recipe.

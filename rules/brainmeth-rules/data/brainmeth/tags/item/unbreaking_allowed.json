@@ -19,6 +19,18 @@
     "minecraft:fishing_rod",
     "minecraft:carrot_on_a_stick",
     "minecraft:warped_fungus_on_a_stick",
-    "minecraft:mace"
+    "minecraft:mace",
+    {
+      "id": "deeperdarker:sonorous_staff",
+      "required": false
+    },
+    {
+      "id": "supplementaries:slingshot",
+      "required": false
+    },
+    {
+      "id": "supplementaries:wrench",
+      "required": false
+    }
   ]
 }
