@@ -48,8 +48,9 @@ import java.util.UUID;
 /**
  * The Fucking Sun (legendary bounty reward, tagged torch). Vanilla light
  * cannot go above 15 or reach past 15 blocks, so once placed it fills the
- * air within 3 chunks (48 blocks) with invisible light blocks every 8 blocks,
- * which keeps everything in range lit. Breaking it removes those light
+ * air within 3 chunks (48 blocks) with invisible light blocks every 4 blocks
+ * (nudged up or down to the nearest air if the grid point is solid), so every
+ * spot in range is at light level 9 or more. Breaking it removes those light
  * blocks and drops The Fucking Sun again, never a plain torch.
  * Suns and their light blocks are saved in brainmeth-suns.json.
  */
@@ -57,8 +58,8 @@ import java.util.UUID;
 public final class BrainmethSun {
     private static final String KIND = "the_fucking_sun";
     private static final int RADIUS = 48;
-    private static final int SPACING = 8;
-    private static final int PLACEMENTS_PER_TICK = 64;
+    private static final int SPACING = 4;
+    private static final int PLACEMENTS_PER_TICK = 96;
 
     private record Pending(String dimension, long tick) {}
 
@@ -175,6 +176,15 @@ public final class BrainmethSun {
         return true;
     }
 
+    /** The grid point itself, or the closest air within 2 blocks above or below it. */
+    private static BlockPos nearestAir(ServerLevel level, BlockPos grid) {
+        for (int dy : new int[]{0, 1, -1, 2, -2}) {
+            BlockPos pos = grid.above(dy);
+            if (level.isInWorldBounds(pos) && level.hasChunkAt(pos) && level.getBlockState(pos).isAir()) return pos;
+        }
+        return null;
+    }
+
     @SubscribeEvent
     public static void onTick(ServerTickEvent.Post event) {
         MinecraftServer server = event.getServer();
@@ -188,10 +198,10 @@ public final class BrainmethSun {
             Map<Long, List<Long>> inDim = suns.get(dimension);
             List<Long> lights = inDim == null ? null : inDim.get(job[0]);
             if (lights == null) continue; // sun already gone
-            BlockPos pos = BlockPos.of(job[1]);
-            if (!level.isInWorldBounds(pos) || !level.hasChunkAt(pos) || !level.getBlockState(pos).isAir()) continue;
+            BlockPos pos = nearestAir(level, BlockPos.of(job[1]));
+            if (pos == null) continue;
             if (level.setBlock(pos, Blocks.LIGHT.defaultBlockState(), 2)) {
-                lights.add(job[1]);
+                lights.add(pos.asLong());
                 dirty = true;
             }
             budget--;
