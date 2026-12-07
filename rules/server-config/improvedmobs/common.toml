@@ -1,7 +1,9 @@
 # Improved Mobs 1.16.0.b / NeoForge 1.21.1
 # Keep default AI strength, mob equipment and attributes.
 # Set progression to +0.05 every 2400 ticks (0.5 per Minecraft day), capped at 200.
-# Upstream equipment chance formulas still plateau at 250; no gear tuning here.
+# Great rebalance: mob health is tuned in the brainmeth-rules datapack
+# (data/improvedmobs/improvedmobs/config/attributes.json, max 2.5x at 200).
+# Gear below is toned down; every chance plateaus at difficulty 200.
 # Also disable destructive behaviour added by Improved Mobs.
 # These names/groups are from the upstream 1.21 NeoForge ConfigSpecs.
 
@@ -16,6 +18,9 @@
 [ai]
 # Belt-and-braces: thrown TNT must not destroy blocks.
 "TNT Block Destruction" = false
+# Neutral mobs (endermen, piglins, wolves, bees...) never turn hostile at random.
+# Do not use the NEUTRALAGGRO feature blacklist: that path makes them target villagers.
+"Neutral Aggressive Chance" = "0"
 
 [equipment]
 # These items may still exist for players; hostile mobs must not use them.
@@ -29,3 +34,9 @@
   "supplementaries:bomb",
   "supplementaries:bomb_blue"
 ]
+# Armour 40%, extra pieces 40%, enchanted 40% at levels 10-20, weapon 25% (all at difficulty 200).
+"Equipment Chance" = "0.1 + min(difficulty * 0.3 / 200, 0.3)"
+"Additional Equipment Chance" = "0.2 + min(difficulty * 0.2 / 200, 0.2)"
+"Enchanting Chance" = "0.2 + min(difficulty * 0.2 / 200, 0.2)"
+"Main Hand Item Chance" = "0.1 + min(difficulty * 0.15 / 200, 0.15)"
+"Enchanting Calc" = ["0;random_integer(1, 5)", "50;random_integer(3, 10)", "100;random_integer(5, 15)", "200;random_integer(10, 20)"]

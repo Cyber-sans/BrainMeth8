@@ -1,0 +1,46 @@
+{
+  "type": "minecraft:generic",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:splash_potion",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "Splash Potion of STD",
+                  "color": "dark_green",
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "Contagious for 15 real minutes. Spreads by hitting.",
+                    "color": "gray",
+                    "italic": false
+                  },
+                  {
+                    "text": "Itchy. Gross. No known cure.",
+                    "color": "dark_gray",
+                    "italic": false
+                  }
+                ],
+                "minecraft:custom_data": {
+                  "brainmeth_reward": "splash_std"
+                },
+                "minecraft:enchantment_glint_override": true,
+                "minecraft:max_stack_size": 1,
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:water"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

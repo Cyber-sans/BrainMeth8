@@ -159,6 +159,50 @@
         {
           "type": "minecraft:loot_table",
           "value": "brainmeth:rewards/uncommon/tracker"
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "brainmeth:rewards/uncommon/gamer_girl_bathwater"
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "brainmeth:rewards/uncommon/anti_gravity_boots"
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "brainmeth:rewards/uncommon/magneto_repulsion_device"
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "brainmeth:rewards/uncommon/thors_hammer"
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "brainmeth:rewards/uncommon/splash_std"
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "brainmeth:rewards/uncommon/captain_americas_shield"
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "brainmeth:rewards/uncommon/the_fucking_sun"
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "brainmeth:rewards/uncommon/splash_stiff_neck"
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "brainmeth:rewards/uncommon/legendary_rocket"
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "brainmeth:rewards/uncommon/tome_of_repetition"
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "brainmeth:rewards/uncommon/get_fucked_apple"
         }
       ]
     }

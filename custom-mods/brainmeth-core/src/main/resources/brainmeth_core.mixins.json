@@ -7,11 +7,15 @@
     "defaultRequire": 1
   },
   "client": [
-    "BrainmethRedSkyMixin"
+    "BrainmethRedSkyMixin",
+    "BrainmethWineTooltipMixin"
   ],
   "server": [
     "BrainmethBoardPickupMixin",
     "BrainmethMinecartSpeedMixin",
     "BrainmethCreativeInventoryGuardMixin"
+  ],
+  "mixins": [
+    "BrainmethWineYearsMixin"
   ]
 }

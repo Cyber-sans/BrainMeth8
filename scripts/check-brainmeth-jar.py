@@ -53,4 +53,13 @@ with zipfile.ZipFile(jar) as archive:
         sys.exit("Missing compiled client red sky mixin")
     if "dev/cybersans/brainmeth/BrainmethPearlLoader.class" not in archive.namelist():
         sys.exit("Missing charged pearl chunk loader")
+    for cls in ("BrainmethRebalance", "BrainmethLegendaries", "BrainmethLegendariesClient",
+                "BrainmethAntiGravity", "BrainmethThorsHammer", "BrainmethMagneto", "BrainmethSun"):
+        if f"dev/cybersans/brainmeth/{cls}.class" not in archive.namelist():
+            sys.exit(f"Missing great rebalance class {cls}")
+    mixin_config = json.loads(archive.read(mixins))
+    if "BrainmethWineYearsMixin" not in mixin_config.get("mixins", []):
+        sys.exit("Exponential wine aging mixin is not registered")
+    if "BrainmethWineTooltipMixin" not in mixin_config.get("client", []):
+        sys.exit("Wine tooltip mixin is not registered")
 print(f"PASS: NeoForge mod descriptor and Java entrypoint verified: {jar}")

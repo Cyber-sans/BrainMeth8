@@ -57,3 +57,17 @@ explicitly refuses `./scripts/deploy.sh prod`. Do not copy a 1.21.1 mod to 26.2.
    log the OP out, let the server release everyone unattended, and verify no
    duplicate release after a restart. This is intentionally not scheduled automatically.
 
+
+## Great rebalance (0.3.0)
+
+- **Wine:** `BrainmethWineYearsMixin` makes Let's Do Vinery 1.5.6 wine age exponentially
+  (each level takes 1.5x as long as the last; Resistance VI after ~26 days of uptime).
+  `BrainmethWineTooltipMixin` (client) fixes the "next upgrade" tooltip to match.
+- **Blimp:** happy ghasts get a permanent -50% flying speed modifier.
+- **Legendary bounty rewards:** Gamer Girl Bathwater, Anti-Gravity Boots, Magneto
+  Repulsion Device, Thor's Hammer, Splash Potion of STD, Captain America's Shield,
+  The Fucking Sun, Splash Potion of a Really Stiff Neck (x3), A Rocket (x5),
+  Tome of Repetition and Just Fucking Get Fucked Like (x5). Loot tables are in
+  `rules/brainmeth-rules/data/brainmeth/loot_table/rewards/uncommon/`.
+- Mob health and gear are config/datapack only (`rules/server-config/improvedmobs/common.toml`
+  and `rules/brainmeth-rules/data/improvedmobs/improvedmobs/config/attributes.json`).

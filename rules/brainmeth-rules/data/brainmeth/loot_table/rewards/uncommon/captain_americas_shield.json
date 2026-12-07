@@ -1,0 +1,42 @@
+{
+  "type": "minecraft:generic",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:shield",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "Captain America's Shield",
+                  "color": "blue",
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "Built to last. Cannot take Mending.",
+                    "color": "dark_gray",
+                    "italic": false
+                  }
+                ],
+                "minecraft:custom_data": {
+                  "brainmeth_reward": "captain_americas_shield"
+                },
+                "minecraft:enchantment_glint_override": true,
+                "minecraft:enchantments": {
+                  "levels": {
+                    "minecraft:unbreaking": 10
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

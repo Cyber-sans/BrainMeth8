@@ -49,7 +49,7 @@ public final class BrainmethTomesClient {
         if (custom == null) return false;
         String kind = custom.copyTag().getString("brainmeth_reward");
         return kind.equals("tome_of_bone") || kind.equals("tome_of_catacomb")
-            || kind.equals("tome_of_cursed_biome");
+            || kind.equals("tome_of_cursed_biome") || kind.equals("tome_of_repetition");
     }
 
     @SubscribeEvent

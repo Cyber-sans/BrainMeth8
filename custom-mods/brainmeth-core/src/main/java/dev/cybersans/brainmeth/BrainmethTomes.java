@@ -98,6 +98,7 @@ public final class BrainmethTomes {
         registrar.playToServer(CloseTome.TYPE, CloseTome.CODEC, BrainmethTomes::receiveClose);
         registrar.playToClient(RedSky.TYPE, RedSky.CODEC, BrainmethTomes::receiveSky);
         BrainmethConsumables.registerPayload(registrar);
+        BrainmethLegendaries.registerPayload(registrar);
     }
 
     public record CloseTome() implements CustomPacketPayload {
@@ -121,7 +122,10 @@ public final class BrainmethTomes {
     }
 
     private static void receiveClose(CloseTome packet, IPayloadContext context) {
-        if (context.player() instanceof ServerPlayer player) closeBook(player);
+        if (context.player() instanceof ServerPlayer player) {
+            closeBook(player);
+            BrainmethLegendaries.onBookClosed(player);
+        }
     }
 
     private static String tag(ItemStack stack) {

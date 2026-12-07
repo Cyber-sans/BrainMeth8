@@ -1,0 +1,46 @@
+{
+  "type": "minecraft:generic",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:apple",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": 5
+            },
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "Just Fucking Get Fucked Like",
+                  "color": "dark_red",
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "An apple. Eat it and find out.",
+                    "color": "gray",
+                    "italic": false
+                  },
+                  {
+                    "text": "One minute. A new direction every two seconds.",
+                    "color": "dark_gray",
+                    "italic": false
+                  }
+                ],
+                "minecraft:custom_data": {
+                  "brainmeth_reward": "get_fucked_apple"
+                },
+                "minecraft:enchantment_glint_override": true
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

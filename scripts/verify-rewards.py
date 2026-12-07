@@ -48,6 +48,18 @@ expected = {
     "uncommon/herobrine_head": ("minecraft:player_head", 1, "herobrine_head"),
     "uncommon/disc_flashing_lights": ("minecraft:music_disc_11", 1, "disc_flashing_lights"),
     "uncommon/disc_passionfruit": ("minecraft:music_disc_wait", 1, "disc_passionfruit"),
+    # Great rebalance legendary rewards.
+    "uncommon/gamer_girl_bathwater": ("minecraft:splash_potion", 1, "gamer_girl_bathwater"),
+    "uncommon/anti_gravity_boots": ("minecraft:iron_boots", 1, "anti_gravity_boots"),
+    "uncommon/magneto_repulsion_device": ("minecraft:lightning_rod", 1, "magneto_repulsion_device"),
+    "uncommon/thors_hammer": ("minecraft:mace", 1, "thors_hammer"),
+    "uncommon/splash_std": ("minecraft:splash_potion", 1, "splash_std"),
+    "uncommon/captain_americas_shield": ("minecraft:shield", 1, "captain_americas_shield"),
+    "uncommon/the_fucking_sun": ("minecraft:torch", 1, "the_fucking_sun"),
+    "uncommon/splash_stiff_neck": ("minecraft:splash_potion", 3, "splash_stiff_neck"),
+    "uncommon/legendary_rocket": ("minecraft:firework_rocket", 5, "legendary_rocket"),
+    "uncommon/tome_of_repetition": ("minecraft:written_book", 1, "tome_of_repetition"),
+    "uncommon/get_fucked_apple": ("minecraft:apple", 5, "get_fucked_apple"),
     "rare/king_of_brainmeth_crown": ("minecraft:netherite_helmet", 1, "king_of_brainmeth_crown"),
     "uncommon/random_plushie": ("perfectplushies:*", 1, None),
     "uncommon/random_trophy_set": ("trofers:*", 1, None),
@@ -103,7 +115,7 @@ for name, (base_item, amount, marker) in expected.items():
         assert len(all_pages) > 250
         assert "WORKING MEN OF ALL COUNTRIES" in "".join(json.loads(page)["text"] for page in all_pages)
         continue
-    rolls = amount if name in {"uncommon/splash_binding", "uncommon/splash_vanishing", "uncommon/splash_coronavirus"} else 1
+    rolls = amount if name in {"uncommon/splash_binding", "uncommon/splash_vanishing", "uncommon/splash_coronavirus", "uncommon/splash_stiff_neck"} else 1
     assert pools[0]["rolls"] == rolls, name
     entries = pools[0]["entries"]
     assert len(entries) == 1 and entries[0]["name"] == base_item
@@ -121,6 +133,12 @@ for name, (base_item, amount, marker) in expected.items():
         if marker == "knockback_stick":
             assert comps[0]["minecraft:enchantments"]["levels"] == {"minecraft:knockback": 5}
             assert comps[0]["minecraft:max_damage"] == 100 and comps[0]["minecraft:damage"] == 0
+        if marker == "thors_hammer":
+            mods = {m["type"]: m["amount"] for m in comps[0]["minecraft:attribute_modifiers"]["modifiers"]}
+            assert mods == {"minecraft:generic.attack_damage": 39.0, "minecraft:generic.attack_speed": -3.4}, mods
+            assert comps[0]["minecraft:custom_data"]["thor_requirement"] == 15.0
+        if marker == "captain_americas_shield":
+            assert comps[0]["minecraft:enchantments"]["levels"] == {"minecraft:unbreaking": 10}
         if marker == "replicating_cake":
             assert set(comps[0]) == {"minecraft:custom_data"}, (
                 "Special cake must be visually identical to ordinary Cake"

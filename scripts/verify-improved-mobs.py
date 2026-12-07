@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Validate Improved Mobs 1.21.1 safety override and raised difficulty ceiling.
 
-Disable destructiveness; scale +0.5/day to 200. Clamp levels above 200. Keep default AI/gear.
+Disable destructiveness; scale +0.5/day to 200. Clamp levels above 200.
+Great rebalance: 2.5x max health, less gear, no random neutral aggression.
 """
 from __future__ import annotations
 import tomllib
@@ -14,8 +15,17 @@ with (root / "rules/server-config/improvedmobs/common.toml").open("rb") as f:
 assert set(cfg) == {"general", "features", "ai", "equipment"}, set(cfg)
 assert cfg["general"] == {"Difficulty Increase": ["0;min(difficulty + 0.05, 200)", "200;min(difficulty, 200)" ]}
 assert cfg["features"] == {"Feature Blacklist": ["BLOCKBREAK", "STEAL"]}, cfg["features"]
-assert cfg["ai"] == {"TNT Block Destruction": False}, cfg["ai"]
-assert set(cfg["equipment"]) == {"Item Use Blacklist"}
+assert cfg["ai"] == {"TNT Block Destruction": False, "Neutral Aggressive Chance": "0"}, cfg["ai"]
+eq = cfg["equipment"]
+assert eq["Equipment Chance"] == "0.1 + min(difficulty * 0.3 / 200, 0.3)"
+assert eq["Additional Equipment Chance"] == "0.2 + min(difficulty * 0.2 / 200, 0.2)"
+assert eq["Enchanting Chance"] == "0.2 + min(difficulty * 0.2 / 200, 0.2)"
+assert eq["Main Hand Item Chance"] == "0.1 + min(difficulty * 0.15 / 200, 0.15)"
+assert eq["Enchanting Calc"][-1] == "200;random_integer(10, 20)"
+import json as _json
+attrs = _json.loads((root / "rules/brainmeth-rules/data/improvedmobs/improvedmobs/config/attributes.json").read_text())
+assert attrs["attributes"]["minecraft:generic.max_health"] == {"operation": "add_multiplied_base", "value": "min(difficulty * 1.5 / 200, 1.5)"}
+assert attrs["attributes"]["minecraft:generic.attack_damage"]["value"] == "min(difficulty * 3 / 250, 3)"
 items = cfg["equipment"]["Item Use Blacklist"]
 assert len(items) == len(set(items))
 assert {
@@ -36,4 +46,4 @@ assert "improved-mobs" in sides["server"]
 deploy = (root / "scripts/deploy.sh").read_text()
 assert 'IMPROVED_MOBS_CONFIG_DEST="$DATA_DIR/config/improvedmobs/common.toml"' in deploy
 assert 'cp "$IMPROVED_MOBS_CONFIG_SOURCE" "$IMPROVED_MOBS_CONFIG_DEST"' in deploy
-print("Improved Mobs validated: 0.5/day growth; 200 ceiling and clamping; destructive additions disabled.")
+print("Improved Mobs validated: 0.5/day growth; 200 ceiling; 2.5x health; reduced gear; no neutral aggro; destructive additions disabled.")

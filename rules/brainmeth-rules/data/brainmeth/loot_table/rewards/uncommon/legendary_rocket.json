@@ -1,0 +1,50 @@
+{
+  "type": "minecraft:generic",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:firework_rocket",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": 5
+            },
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "A Rocket",
+                  "color": "red",
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "Use it to go really, really far up.",
+                    "color": "gray",
+                    "italic": false
+                  },
+                  {
+                    "text": "What goes up must come down.",
+                    "color": "dark_gray",
+                    "italic": false
+                  }
+                ],
+                "minecraft:custom_data": {
+                  "brainmeth_reward": "legendary_rocket"
+                },
+                "minecraft:enchantment_glint_override": true,
+                "minecraft:fireworks": {
+                  "flight_duration": 3,
+                  "explosions": []
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
