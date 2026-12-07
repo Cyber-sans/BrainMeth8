@@ -1,6 +1,10 @@
 package dev.cybersans.brainmeth;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Holder;
+import net.minecraft.network.protocol.game.ClientboundExplodePacket;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.world.level.Explosion;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
@@ -34,8 +38,9 @@ import java.util.regex.Pattern;
 /**
  * Magneto Repulsion Device (legendary bounty reward, tagged lightning rod).
  * Once placed it pushes every mob and player (the placer too) away from it
- * for one minute with a force equal to normal gravity, fading to nothing at
- * 48 blocks. With the rod at the centre of a 5x5x5 copper cube (every block
+ * for one minute with a force of 2.5x normal gravity, fading to nothing at
+ * 48 blocks. Players get additive knockback impulses (like wind charges) so
+ * their own movement is not overridden. With the rod at the centre of a 5x5x5 copper cube (every block
  * of the outer shell is a full copper block: any oxidation, waxed, cut or
  * chiseled) the strength and range double to 96 blocks. Then it breaks for
  * good. A device that is broken early is spent and drops nothing.
@@ -44,7 +49,10 @@ import java.util.regex.Pattern;
 public final class BrainmethMagneto {
     private static final int LIFETIME_TICKS = 60 * 20;
     private static final double RADIUS = 48.0;
-    private static final double STRENGTH = 0.08;
+    /** Push per tick at the rod, in blocks/tick^2: 2.5x normal gravity (0.08). */
+    private static final double STRENGTH = 0.2;
+    /** Players are pushed with an additive impulse every few ticks (see push()). */
+    private static final int PLAYER_IMPULSE_TICKS = 2;
     private static final Pattern COPPER =
         Pattern.compile("(waxed_)?((exposed|weathered|oxidized)_)?(cut_|chiseled_)?copper(_block)?");
 
@@ -154,14 +162,31 @@ public final class BrainmethMagneto {
         double radius = device.cube ? RADIUS * 2 : RADIUS;
         double strength = device.cube ? STRENGTH * 2 : STRENGTH;
         Vec3 centre = Vec3.atCenterOf(device.pos);
+        boolean playerTick = device.level.getGameTime() % PLAYER_IMPULSE_TICKS == 0;
         for (LivingEntity entity : device.level.getEntitiesOfClass(LivingEntity.class,
                  new AABB(device.pos).inflate(radius), e -> e.isAlive() && !e.isSpectator())) {
             Vec3 away = entity.position().add(0, entity.getBbHeight() / 2, 0).subtract(centre);
             double distance = away.length();
             if (distance > radius || distance < 0.01) continue;
-            double force = strength * (1.0 - distance / radius);
-            entity.setDeltaMovement(entity.getDeltaMovement().add(away.scale(force / distance)));
-            entity.hurtMarked = true;
+            // Square-root falloff keeps it strong most of the way out, fading to nothing at the edge.
+            double force = strength * Math.sqrt(1.0 - distance / radius);
+            Vec3 push = away.scale(force / distance);
+            if (entity instanceof ServerPlayer player) {
+                // A player's own client owns their movement, so setting their velocity from the
+                // server's stale copy fights their input (it felt like being slowed down).
+                // An explosion packet's knockback is ADDED to the client's real velocity instead,
+                // the same way wind charges push players.
+                if (playerTick) sendImpulse(player, centre, push.scale(PLAYER_IMPULSE_TICKS));
+            } else {
+                entity.setDeltaMovement(entity.getDeltaMovement().add(push));
+                entity.hurtMarked = true;
+            }
         }
+    }
+
+    private static void sendImpulse(ServerPlayer player, Vec3 centre, Vec3 impulse) {
+        Holder<SoundEvent> silent = BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.EMPTY);
+        player.connection.send(new ClientboundExplodePacket(centre.x, centre.y, centre.z, 0.0F, List.of(),
+            impulse, Explosion.BlockInteraction.KEEP, ParticleTypes.ELECTRIC_SPARK, ParticleTypes.ELECTRIC_SPARK, silent));
     }
 }
