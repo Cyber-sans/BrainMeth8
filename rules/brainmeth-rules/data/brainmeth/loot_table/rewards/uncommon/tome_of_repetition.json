@@ -16,13 +16,6 @@
                   "color": "dark_aqua",
                   "italic": false
                 },
-                "minecraft:lore": [
-                  {
-                    "text": "A dusty old book. Probably nothing.",
-                    "color": "gray",
-                    "italic": false
-                  }
-                ],
                 "minecraft:custom_data": {
                   "brainmeth_reward": "tome_of_repetition"
                 },

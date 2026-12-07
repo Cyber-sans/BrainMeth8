@@ -16,18 +16,6 @@
                   "color": "light_purple",
                   "italic": false
                 },
-                "minecraft:lore": [
-                  {
-                    "text": "Throw it at someone for every negative effect in the game.",
-                    "color": "gray",
-                    "italic": false
-                  },
-                  {
-                    "text": "Sneak and use to drink it yourself. You asked for this.",
-                    "color": "dark_gray",
-                    "italic": false
-                  }
-                ],
                 "minecraft:custom_data": {
                   "brainmeth_reward": "gamer_girl_bathwater"
                 },

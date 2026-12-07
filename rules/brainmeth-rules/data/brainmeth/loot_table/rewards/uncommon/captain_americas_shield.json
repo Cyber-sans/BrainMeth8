@@ -16,13 +16,6 @@
                   "color": "blue",
                   "italic": false
                 },
-                "minecraft:lore": [
-                  {
-                    "text": "Built to last. Cannot take Mending.",
-                    "color": "dark_gray",
-                    "italic": false
-                  }
-                ],
                 "minecraft:custom_data": {
                   "brainmeth_reward": "captain_americas_shield"
                 },

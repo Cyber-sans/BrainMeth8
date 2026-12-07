@@ -18,13 +18,8 @@
                 },
                 "minecraft:lore": [
                   {
-                    "text": "Contagious for 15 real minutes. Spreads by hitting.",
+                    "text": "Lasts 15 minutes. Contagious.",
                     "color": "gray",
-                    "italic": false
-                  },
-                  {
-                    "text": "Itchy. Gross. No known cure.",
-                    "color": "dark_gray",
                     "italic": false
                   }
                 ],

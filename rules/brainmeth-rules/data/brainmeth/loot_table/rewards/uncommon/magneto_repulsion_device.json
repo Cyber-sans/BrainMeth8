@@ -18,13 +18,8 @@
                 },
                 "minecraft:lore": [
                   {
-                    "text": "Place it to push every mob and player away for one minute.",
-                    "color": "gray",
-                    "italic": false
-                  },
-                  {
                     "text": "Twice as strong and far inside a 5x5x5 copper cube.",
-                    "color": "dark_gray",
+                    "color": "gray",
                     "italic": false
                   }
                 ],

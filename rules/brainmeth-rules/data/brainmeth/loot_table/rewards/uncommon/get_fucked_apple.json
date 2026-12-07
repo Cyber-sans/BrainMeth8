@@ -20,18 +20,6 @@
                   "color": "dark_red",
                   "italic": false
                 },
-                "minecraft:lore": [
-                  {
-                    "text": "An apple. Eat it and find out.",
-                    "color": "gray",
-                    "italic": false
-                  },
-                  {
-                    "text": "One minute. A new direction every two seconds.",
-                    "color": "dark_gray",
-                    "italic": false
-                  }
-                ],
                 "minecraft:custom_data": {
                   "brainmeth_reward": "get_fucked_apple"
                 },

@@ -20,18 +20,6 @@
                   "color": "red",
                   "italic": false
                 },
-                "minecraft:lore": [
-                  {
-                    "text": "Use it to go really, really far up.",
-                    "color": "gray",
-                    "italic": false
-                  },
-                  {
-                    "text": "What goes up must come down.",
-                    "color": "dark_gray",
-                    "italic": false
-                  }
-                ],
                 "minecraft:custom_data": {
                   "brainmeth_reward": "legendary_rocket"
                 },

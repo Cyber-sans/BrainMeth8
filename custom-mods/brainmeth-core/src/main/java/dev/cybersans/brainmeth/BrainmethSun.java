@@ -93,10 +93,8 @@ public final class BrainmethSun {
         sun.set(DataComponents.ITEM_NAME, Component.literal("The Fucking Sun")
             .withStyle(style -> style.withColor(ChatFormatting.GOLD).withItalic(false)));
         sun.set(DataComponents.LORE, new ItemLore(List.of(
-            Component.literal("A sun contained at the tip of a torch.")
-                .withStyle(style -> style.withColor(ChatFormatting.GRAY).withItalic(false)),
-            Component.literal("Lights everything for 3 chunks around it.")
-                .withStyle(style -> style.withColor(ChatFormatting.DARK_GRAY).withItalic(false)))));
+            Component.literal("A miniature sun contained at the tip of a torch.")
+                .withStyle(style -> style.withColor(ChatFormatting.GRAY).withItalic(false)))));
         sun.set(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true);
         sun.set(DataComponents.MAX_STACK_SIZE, 1);
         return sun;

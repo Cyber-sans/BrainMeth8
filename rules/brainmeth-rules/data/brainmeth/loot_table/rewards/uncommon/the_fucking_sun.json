@@ -18,13 +18,8 @@
                 },
                 "minecraft:lore": [
                   {
-                    "text": "A sun contained at the tip of a torch.",
+                    "text": "A miniature sun contained at the tip of a torch.",
                     "color": "gray",
-                    "italic": false
-                  },
-                  {
-                    "text": "Lights everything for 3 chunks around it.",
-                    "color": "dark_gray",
                     "italic": false
                   }
                 ],

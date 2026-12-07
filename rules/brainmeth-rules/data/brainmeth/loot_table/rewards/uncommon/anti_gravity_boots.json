@@ -21,16 +21,6 @@
                     "text": "Anti-Gravity",
                     "color": "gray",
                     "italic": false
-                  },
-                  {
-                    "text": "You fall up. Nothing stops you but a ceiling.",
-                    "color": "dark_gray",
-                    "italic": false
-                  },
-                  {
-                    "text": "Cannot be repaired or enchanted.",
-                    "color": "dark_gray",
-                    "italic": false
                   }
                 ],
                 "minecraft:custom_data": {

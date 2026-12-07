@@ -16,13 +16,6 @@
                   "color": "gray",
                   "italic": false
                 },
-                "minecraft:lore": [
-                  {
-                    "text": "Whoever gets splashed can't look around for 1 minute 30 seconds.",
-                    "color": "gray",
-                    "italic": false
-                  }
-                ],
                 "minecraft:custom_data": {
                   "brainmeth_reward": "splash_stiff_neck"
                 },
