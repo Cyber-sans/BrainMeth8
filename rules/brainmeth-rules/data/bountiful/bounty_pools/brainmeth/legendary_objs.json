@@ -423,6 +423,65 @@
           "content": "brainmethbounty grant \"%PLAYER_NAME%\" rare_seal_five_legendary"
         }
       ]
+    },
+    "heavy_core": {
+      "type": "item",
+      "content": "minecraft:heavy_core",
+      "rarity": "RARE",
+      "amount": {
+        "min": 1,
+        "max": 1
+      },
+      "unitWorth": 45000,
+      "name": "The Ominous Core",
+      "markers": [
+        "legendary"
+      ],
+      "forbidMarkers": [
+        "common",
+        "plushie",
+        "trophy"
+      ],
+      "repRequired": 0,
+      "weightMult": 1,
+      "forbids": [
+        {
+          "type": "command",
+          "content": "brainmethbounty grant \"%PLAYER_NAME%\" mystery_common"
+        },
+        {
+          "type": "command",
+          "content": "brainmethbounty grant \"%PLAYER_NAME%\" mystery_plushie"
+        },
+        {
+          "type": "command",
+          "content": "brainmethbounty grant \"%PLAYER_NAME%\" mystery_trophy"
+        },
+        {
+          "type": "command",
+          "content": "brainmethbounty grant \"%PLAYER_NAME%\" mystery_common_1"
+        },
+        {
+          "type": "command",
+          "content": "brainmethbounty grant \"%PLAYER_NAME%\" mystery_common_2"
+        },
+        {
+          "type": "command",
+          "content": "brainmethbounty grant \"%PLAYER_NAME%\" mystery_common_3"
+        },
+        {
+          "type": "command",
+          "content": "brainmethbounty grant \"%PLAYER_NAME%\" mystery_common_4"
+        },
+        {
+          "type": "command",
+          "content": "brainmethbounty grant \"%PLAYER_NAME%\" rare_seal_five_legendary"
+        },
+        {
+          "type": "command",
+          "content": "brainmethbounty grant \"%PLAYER_NAME%\" rare_dragon_six_legendary"
+        }
+      ]
     }
   }
 }
