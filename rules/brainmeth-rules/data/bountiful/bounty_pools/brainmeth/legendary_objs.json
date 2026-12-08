@@ -237,65 +237,6 @@
         }
       ]
     },
-    "heart_of_the_deep": {
-      "type": "item",
-      "content": "deeperdarker:heart_of_the_deep",
-      "rarity": "RARE",
-      "amount": {
-        "min": 2,
-        "max": 2
-      },
-      "unitWorth": 22500,
-      "name": "Warden's Heart",
-      "markers": [
-        "legendary"
-      ],
-      "forbidMarkers": [
-        "common",
-        "plushie",
-        "trophy"
-      ],
-      "repRequired": 0,
-      "weightMult": 1,
-      "forbids": [
-        {
-          "type": "command",
-          "content": "brainmethbounty grant \"%PLAYER_NAME%\" mystery_common"
-        },
-        {
-          "type": "command",
-          "content": "brainmethbounty grant \"%PLAYER_NAME%\" mystery_plushie"
-        },
-        {
-          "type": "command",
-          "content": "brainmethbounty grant \"%PLAYER_NAME%\" mystery_trophy"
-        },
-        {
-          "type": "command",
-          "content": "brainmethbounty grant \"%PLAYER_NAME%\" mystery_common_1"
-        },
-        {
-          "type": "command",
-          "content": "brainmethbounty grant \"%PLAYER_NAME%\" mystery_common_2"
-        },
-        {
-          "type": "command",
-          "content": "brainmethbounty grant \"%PLAYER_NAME%\" mystery_common_3"
-        },
-        {
-          "type": "command",
-          "content": "brainmethbounty grant \"%PLAYER_NAME%\" mystery_common_4"
-        },
-        {
-          "type": "command",
-          "content": "brainmethbounty grant \"%PLAYER_NAME%\" rare_seal_five_legendary"
-        },
-        {
-          "type": "command",
-          "content": "brainmethbounty grant \"%PLAYER_NAME%\" rare_dragon_six_legendary"
-        }
-      ]
-    },
     "four_calamities": {
       "type": "item",
       "content": "minecraft:nether_star",
