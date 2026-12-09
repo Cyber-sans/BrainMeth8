@@ -17,3 +17,8 @@ threadRunTimeRatio = "0.4"
 [common.worldGenerator]
 # Back off when the server is struggling.
 limitIfServerUnhealthy = true
+
+[server]
+# Generate LODs at most this many blocks around each player (DH default 4096, min 256).
+# Halving the radius quarters the work each time a player explores new ground.
+maxGenerationRequestDistance = 2048
