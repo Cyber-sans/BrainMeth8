@@ -53,7 +53,6 @@ def main() -> int:
         "crash-assistant",
         "cut-through",
         "default-options",
-        "distant-horizons-seedgen",
         "distanthorizons",
         "dynamic-fps",
         "enchantment-descriptions",

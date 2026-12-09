@@ -21,7 +21,6 @@ REQUIRED_DEPENDENCIES = {
     "legendary-tooltips": ("iceberg", "prism-lib"),
     "entity-model-features": ("entitytexturefeatures",),
     "continuity-neoforged": ("sodium",),
-    "distant-horizons-seedgen": ("distanthorizons",),
     "reeses-sodium-options": ("sodium", "sodium-extra"),
 }
 

@@ -76,8 +76,7 @@
     "entitytexturefeatures",
     "legendary-tooltips",
     "iceberg",
-    "prism-lib",
-    "distant-horizons-seedgen"
+    "prism-lib"
   ],
   "both": [
     "appleskin",

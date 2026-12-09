@@ -229,11 +229,6 @@ hash = "3c2bd8d3e960aef312cf4e05711567f67b0ae87979a232d24ce1fe4db8cc13b9"
 metafile = true
 
 [[files]]
-file = "mods/distant-horizons-seedgen.pw.toml"
-hash = "d6d250fe33e94342baeafcf8299241099f6eff3a6d4ca1d4e9dcd77461e1dd1b"
-metafile = true
-
-[[files]]
 file = "mods/distanthorizons.pw.toml"
 hash = "f675f72c1e6defe80fde4dabbb50e027f12dd4804dc0b39ed5512d0cfc8038bb"
 metafile = true
