@@ -20,5 +20,5 @@ limitIfServerUnhealthy = true
 
 [server]
 # Generate LODs at most this many blocks around each player (DH default 4096, min 256; 2048 quarters the work).
-# Dec 2026: raised back to 4096 with more threads while players explore with elytras.
-maxGenerationRequestDistance = 4096
+# Dec 2026: 2048 with 4 threads at 0.75 fills nearby LODs fast while players fly with elytras.
+maxGenerationRequestDistance = 2048
