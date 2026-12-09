@@ -11,14 +11,14 @@ _version = 6
 # (observed: DH-Chunk + 3x DH-LOD threads using ~3 cores, P99 tick 60 ms;
 # Dec 2026: DH threads still ~2.2 cores with one player, the largest steady user).
 [common.multiThreading]
-numberOfThreads = 2
-threadRunTimeRatio = "0.4"
+numberOfThreads = 4
+threadRunTimeRatio = "0.75"
 
 [common.worldGenerator]
 # Back off when the server is struggling.
 limitIfServerUnhealthy = true
 
 [server]
-# Generate LODs at most this many blocks around each player (DH default 4096, min 256).
-# Halving the radius quarters the work each time a player explores new ground.
-maxGenerationRequestDistance = 2048
+# Generate LODs at most this many blocks around each player (DH default 4096, min 256; 2048 quarters the work).
+# Dec 2026: raised back to 4096 with more threads while players explore with elytras.
+maxGenerationRequestDistance = 4096
