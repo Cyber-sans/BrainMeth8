@@ -102,7 +102,7 @@ services:
     profiles: ["prod"]
     container_name: brainmeth1211-prod
     # Cap the whole server at 5 cores so DH/C2ME generation + GC bursts can't peg every core.
-    cpus: 8
+    cpus: 10
     # Keep the server out of swap: equal limits give the container no swap at all.
     # Swapped heap pages turned GC into multi-second tick freezes (Dec 2026).
     mem_limit: 9g

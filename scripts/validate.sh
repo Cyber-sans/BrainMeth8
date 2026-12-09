@@ -55,7 +55,7 @@ test -f pack/config/DistantHorizons.toml
 grep -q '^_version = 6$' pack/config/DistantHorizons.toml
 grep -q '^numberOfThreads = 4$' pack/config/DistantHorizons.toml
 grep -q '^threadRunTimeRatio = "0.75"$' pack/config/DistantHorizons.toml
-grep -q '^maxGenerationRequestDistance = 2048$' pack/config/DistantHorizons.toml
+grep -q '^maxGenerationRequestDistance = 4096$' pack/config/DistantHorizons.toml
 grep -q '^DistantHorizons-3.4.0-' <(grep '^filename' pack/mods/distanthorizons.pw.toml | cut -d'"' -f2)
 
 grep -q '^name: brainmeth1211$' compose.yaml
