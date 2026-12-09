@@ -45,6 +45,8 @@ x-minecraft-common: &minecraft-common
     VIEW_DISTANCE: "${VIEW_DISTANCE:-8}"
     SIMULATION_DISTANCE: "${SIMULATION_DISTANCE:-6}"
     ENABLE_RCON: "true"
+    # Lets `docker exec <container> mc-send-to-console <cmd>` run console commands (output goes to the log).
+    CREATE_CONSOLE_IN_PIPE: "true"
     RCON_PASSWORD_FILE: "/run/secrets/rcon_password"
     GENERATE_LOG4J2_CONFIG: "true"
     ROLLING_LOG_MAX_FILES: "30"
