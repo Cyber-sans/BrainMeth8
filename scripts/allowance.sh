@@ -7,7 +7,7 @@
 set -eu
 container="${ALLOWANCE_CONTAINER:-brainmeth1211-prod}"
 case "${1:-}" in
-  day)   cpus=10; threads=4; ratio=0.75; distance=2048 ;;
+  day)   cpus=6;  threads=3; ratio=0.6;  distance=2048 ;;
   night) cpus=4;  threads=2; ratio=0.4;  distance=2048 ;;
   *) echo "usage: $0 day|night" >&2; exit 2 ;;
 esac

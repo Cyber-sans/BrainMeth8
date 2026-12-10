@@ -53,8 +53,8 @@ PY
 # _version makes DH reset the whole file to defaults.
 test -f pack/config/DistantHorizons.toml
 grep -q '^_version = 6$' pack/config/DistantHorizons.toml
-grep -q '^numberOfThreads = 4$' pack/config/DistantHorizons.toml
-grep -q '^threadRunTimeRatio = "0.75"$' pack/config/DistantHorizons.toml
+grep -q '^numberOfThreads = 3$' pack/config/DistantHorizons.toml
+grep -q '^threadRunTimeRatio = "0.6"$' pack/config/DistantHorizons.toml
 grep -q '^maxGenerationRequestDistance = 2048$' pack/config/DistantHorizons.toml
 grep -q '^DistantHorizons-3.4.0-' <(grep '^filename' pack/mods/distanthorizons.pw.toml | cut -d'"' -f2)
 

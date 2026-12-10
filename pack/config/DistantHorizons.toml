@@ -11,8 +11,8 @@ _version = 6
 # (observed: DH-Chunk + 3x DH-LOD threads using ~3 cores, P99 tick 60 ms;
 # Dec 2026: DH threads still ~2.2 cores with one player, the largest steady user).
 [common.multiThreading]
-numberOfThreads = 4
-threadRunTimeRatio = "0.75"
+numberOfThreads = 3
+threadRunTimeRatio = "0.6"
 
 [common.worldGenerator]
 # Back off when the server is struggling.

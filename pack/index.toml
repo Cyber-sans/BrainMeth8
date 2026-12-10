@@ -14,7 +14,7 @@ hash = "b5e6d8b8df285aeb1df2e18d4196e010248ccac1bad8913f78d4ffd654a22499"
 
 [[files]]
 file = "config/DistantHorizons.toml"
-hash = "1fad9e38782ea1a3d1ed7e98d58fb587e6090241a88d8822d218f21477d2474d"
+hash = "fe27f9086819854b59084476a6dd99b1eaf193303df80cf9962b07cb01d004c7"
 
 [[files]]
 file = "config/modernfix-mixins.properties"

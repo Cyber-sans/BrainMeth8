@@ -102,7 +102,7 @@ services:
     profiles: ["prod"]
     container_name: brainmeth1211-prod
     # Daytime CPU allowance. The allowance service lowers it live at night (scripts/allowance.sh).
-    cpus: 10
+    cpus: 6
     # Keep the server out of swap: equal limits give the container no swap at all.
     # Swapped heap pages turned GC into multi-second tick freezes (Dec 2026).
     mem_limit: 9g
