@@ -101,7 +101,7 @@ services:
     <<: *minecraft-common
     profiles: ["prod"]
     container_name: brainmeth1211-prod
-    # Cap the whole server at 5 cores so DH/C2ME generation + GC bursts can't peg every core.
+    # Daytime CPU allowance. The allowance service lowers it live at night (scripts/allowance.sh).
     cpus: 10
     # Keep the server out of swap: equal limits give the container no swap at all.
     # Swapped heap pages turned GC into multi-second tick freezes (Dec 2026).
@@ -164,6 +164,31 @@ services:
       options:
         max-size: "10m"
         max-file: "3"
+
+  # Day/night resource allowance: generous 09:00-00:00, quieter 00:00-09:00 UK time.
+  # Lowers the server's CPU limit and Distant Horizons work at night without a restart,
+  # and re-applies the right profile after every server restart or redeploy.
+  # Values live in scripts/allowance.sh; switch by hand with: scripts/allowance.sh day|night
+  minecraft-allowance:
+    image: docker:27-cli
+    profiles: ["prod"]
+    container_name: brainmeth1211-allowance
+    restart: unless-stopped
+    entrypoint: ["/scripts/allowance-scheduler.sh"]
+    labels:
+      com.centurylinklabs.watchtower.enable: "false"
+    environment:
+      ALLOWANCE_DAY_START: "${ALLOWANCE_DAY_START:-9}"
+      ALLOWANCE_NIGHT_START: "${ALLOWANCE_NIGHT_START:-0}"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ./scripts:/scripts:ro
+      - /etc/localtime:/etc/localtime:ro
+    logging:
+      driver: json-file
+      options:
+        max-size: "1m"
+        max-file: "2"
 
   # Reads opted-in Discord history and refreshes the server-only rotating
   # MOTD mod's JSON file. Start only after adding a bot token and guild ID:

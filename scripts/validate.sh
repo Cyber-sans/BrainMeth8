@@ -60,6 +60,9 @@ grep -q '^DistantHorizons-3.4.0-' <(grep '^filename' pack/mods/distanthorizons.p
 
 grep -q '^name: brainmeth1211$' compose.yaml
 grep -q 'itzg/minecraft-server:java21' compose.yaml
+grep -q 'container_name: brainmeth1211-allowance' compose.yaml
+sh -n scripts/allowance.sh
+sh -n scripts/allowance-scheduler.sh
 # Verify server-side datapack payload before any server is started.
 python3 scripts/verify-client-groups.py --pack-root .pack-runtime
 python3 scripts/verify-collectibles.py
