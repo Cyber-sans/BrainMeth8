@@ -21,4 +21,4 @@ limitIfServerUnhealthy = true
 [server]
 # Generate LODs at most this many blocks around each player (DH default 4096, min 256; 2048 quarters the work).
 # Daytime (generous) profile; scripts/allowance.sh switches live values between day and night.
-maxGenerationRequestDistance = 4096
+maxGenerationRequestDistance = 2048
