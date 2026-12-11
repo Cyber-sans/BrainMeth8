@@ -1,0 +1,128 @@
+[
+  {
+    "key": "how_did_we_get_here",
+    "advancement": "minecraft:nether/all_effects",
+    "name": "How Did We Get Here?",
+    "tickets": 3
+  },
+  {
+    "key": "adventuring_time",
+    "advancement": "minecraft:adventure/adventuring_time",
+    "name": "Adventuring Time",
+    "tickets": 2
+  },
+  {
+    "key": "monsters_hunted",
+    "advancement": "minecraft:adventure/kill_all_mobs",
+    "name": "Monsters Hunted",
+    "tickets": 2
+  },
+  {
+    "key": "free_the_end",
+    "advancement": "minecraft:end/kill_dragon",
+    "name": "Free the End",
+    "tickets": 2
+  },
+  {
+    "key": "balanced_diet",
+    "advancement": "minecraft:husbandry/balanced_diet",
+    "name": "A Balanced Diet",
+    "tickets": 1
+  },
+  {
+    "key": "two_by_two",
+    "advancement": "minecraft:husbandry/bred_all_animals",
+    "name": "Two by Two",
+    "tickets": 1
+  },
+  {
+    "key": "cover_me_in_debris",
+    "advancement": "minecraft:nether/netherite_armor",
+    "name": "Cover Me in Debris",
+    "tickets": 1
+  },
+  {
+    "key": "beaconator",
+    "advancement": "minecraft:nether/create_full_beacon",
+    "name": "Beaconator",
+    "tickets": 1
+  },
+  {
+    "key": "furious_cocktail",
+    "advancement": "minecraft:nether/all_potions",
+    "name": "A Furious Cocktail",
+    "tickets": 1
+  },
+  {
+    "key": "over_overkill",
+    "advancement": "minecraft:adventure/overoverkill",
+    "name": "Over-Overkill",
+    "tickets": 1
+  },
+  {
+    "key": "night_lich",
+    "advancement": "bosses_of_mass_destruction:adventure/night_lich_defeat",
+    "name": "Defeat the Night Lich",
+    "tickets": 1
+  },
+  {
+    "key": "void_blossom",
+    "advancement": "bosses_of_mass_destruction:adventure/void_blossom_defeat",
+    "name": "Defeat the Void Blossom",
+    "tickets": 1
+  },
+  {
+    "key": "obsidilith",
+    "advancement": "bosses_of_mass_destruction:end/obsidilith_defeat",
+    "name": "Defeat the Obsidilith",
+    "tickets": 1
+  },
+  {
+    "key": "gauntlet",
+    "advancement": "bosses_of_mass_destruction:nether/gauntlet_defeat",
+    "name": "Defeat the Gauntlet",
+    "tickets": 1
+  },
+  {
+    "key": "inferno",
+    "advancement": "incendium:infernal_dunes/inferno/kill",
+    "name": "Kill the Inferno",
+    "tickets": 2
+  },
+  {
+    "key": "inferno_lunatic",
+    "advancement": "incendium:infernal_dunes/inferno/lunatic_mode",
+    "name": "Inferno on Lunatic Mode",
+    "tickets": 3
+  },
+  {
+    "key": "ash_barrens_castle",
+    "advancement": "incendium:ash_barrens/conquer_castle",
+    "name": "Conquer the Ash Barrens Castle",
+    "tickets": 1
+  },
+  {
+    "key": "warden_armor",
+    "advancement": "deeperdarker:main/warden_armor",
+    "name": "Full Warden Armour",
+    "tickets": 2
+  },
+  {
+    "key": "all_sculk_mobs",
+    "advancement": "deeperdarker:main/kill_all_sculk_mobs",
+    "name": "Kill Every Sculk Mob",
+    "tickets": 1
+  },
+  {
+    "key": "all_minibosses",
+    "advancement": "nova_structures:adventure/kill_all_minibosses",
+    "name": "Kill All the Minibosses",
+    "tickets": 2
+  },
+  {
+    "key": "all_dungeons",
+    "advancement": "betterdungeons:all_dungeons",
+    "name": "Clear Every Dungeon",
+    "tickets": 1
+  }
+]

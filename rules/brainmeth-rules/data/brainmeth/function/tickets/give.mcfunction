@@ -1,0 +1,3 @@
+# One Legendary Ticket: a Legendary bounty paper with nothing to collect.
+# Hand it in at any bounty board for one Legendary reward. It never expires.
+give @s bountiful:bounty[bountiful:bounty_info={rarity:"RARE",timeStarted:0L,timeToComplete:0L,timePickedUp:0L},bountiful:objects=[],bountiful:rewards=[{id:"poo",content:'brainmethbounty grant "%PLAYER_NAME%" mystery_legendary',rarity:"RARE",logicName:"minecraft:command",amount:1,name:"??? Legendary Reward"}],custom_name='{"text":"Legendary Ticket","color":"gold","italic":false}',lore=['{"text":"Hand in at any bounty board.","color":"gray","italic":false}']] 1

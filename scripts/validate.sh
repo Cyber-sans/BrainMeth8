@@ -69,6 +69,7 @@ python3 scripts/verify-collectibles.py
 python3 scripts/verify-rewards.py
 python3 scripts/verify-king-crown.py
 python3 scripts/verify-bounties.py
+python3 scripts/verify-legendary-tickets.py
 python3 scripts/verify-game-rules.py
 python3 scripts/verify-minecart-speed.py
 python3 scripts/verify-lobby.py
