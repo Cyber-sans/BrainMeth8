@@ -823,13 +823,13 @@
     "seal_five_legendary": {
       "type": "command",
       "content": "brainmethbounty grant \"%PLAYER_NAME%\" rare_seal_five_legendary",
-      "name": "??? 5 Legendary Rewards",
+      "name": "??? 6 Legendary Rewards",
       "rarity": "RARE",
       "amount": {
-        "min": 5,
-        "max": 5
+        "min": 6,
+        "max": 6
       },
-      "unitWorth": 9000,
+      "unitWorth": 7500,
       "markers": [
         "legendary"
       ],

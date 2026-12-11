@@ -101,11 +101,12 @@ Pearlescent Froglights **64→32**, and Tube Coral Blocks **64→32**.
 Ordinary construction-resource shipments retain their earlier amounts.
 
 
-**Legendary (8):** Ancient Anima, Blazing Eye, Obsidian Heart, Void Thorn,
-Heart of the Deep, the Four Calamities Seal, 3 Nether Stars, and **one
-Dragon Egg**. The Dragon Egg is an ordinary, repeatable Legendary delivery:
-it is consumed on redemption like other objectives, awards one random
-Legendary prize, and is not returned. There is no once-per-player limit.
+**Legendary (10):** Ancient Anima, Blazing Eye, Obsidian Heart, Void Thorn
+and a Heavy Core (one Legendary each), 3 Nether Stars, 3 Music Disc 5s and
+4 Enchanted Golden Apples (one Legendary each), the Four Calamities Seal
+(six Legendaries) and **one Dragon Egg** (six Legendaries). The Dragon Egg is
+a repeatable delivery: it is consumed on redemption like other objectives
+and is not returned. There is no once-per-player limit.
 The legacy claim tracking file is ignored; existing `mystery_dragon`
 bounties now behave like any ordinary Legendary bounty.
 

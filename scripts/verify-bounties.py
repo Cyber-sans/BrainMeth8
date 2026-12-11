@@ -44,10 +44,11 @@ for tier,(objs,rews) in {"common":(com_o,com_r),"legendary":(leg_o,leg_r),"mythi
                     assert item["amount"]=={"min":n,"max":n},(key,"display quantity")
                     assert abs(n*item["unitWorth"]-16000)<0.01,(key,"display worth")
                 elif tier=="legendary" and key in ("seal_five_legendary","dragon_egg"):
-                    count,alias=(5,"rare_seal_five_legendary") if key=="seal_five_legendary" else (6,"rare_dragon_six_legendary")
+                    count,alias=(6,"rare_seal_five_legendary") if key=="seal_five_legendary" else (6,"rare_dragon_six_legendary")
                     assert item["name"]==f"??? {count} Legendary Rewards"
                     assert item["content"]==f'brainmethbounty grant "%PLAYER_NAME%" {alias}'
-                    assert item["weightMult"]==count
+                    # Seal pays six but keeps weight 5 so Seal bounties appear as often as before.
+                    assert item["weightMult"]==(5 if key=="seal_five_legendary" else count)
                     assert item["amount"]=={"min":count,"max":count}
                     assert abs(item["unitWorth"]*count-45000)<0.01
                 else:
@@ -227,8 +228,8 @@ special_command='brainmethbounty grant "%PLAYER_NAME%" rare_seal_five_legendary'
 normal_command='brainmethbounty grant "%PLAYER_NAME%" mystery_legendary'
 seal_reward=leg_r["content"]["seal_five_legendary"]
 assert seal_reward["content"]==special_command
-assert seal_reward["amount"]=={"min":5,"max":5}
-assert seal_reward["unitWorth"]==9000
+assert seal_reward["amount"]=={"min":6,"max":6}  # Dec 2026: Seal raised to six (id kept for existing papers)
+assert seal_reward["unitWorth"]==7500
 for key,obj in leg_o["content"].items():
     blocked={x["content"] for x in obj["forbids"]}
     assert (normal_command in blocked)==(key in ("four_calamities","dragon_egg"))
@@ -447,7 +448,7 @@ assert recipe["result"]["components"]=={
 seal_table=json.loads((loots/"rare/seal_five_legendary.json").read_text())
 assert seal_table["type"]=="minecraft:generic"
 assert len(seal_table["pools"])==1
-assert seal_table["pools"][0]["rolls"]==5
+assert seal_table["pools"][0]["rolls"]==6
 assert seal_table["pools"][0]["entries"]==[{
     "type":"minecraft:loot_table",
     "value":"brainmeth:bounties/rewards/legendary_pool"
