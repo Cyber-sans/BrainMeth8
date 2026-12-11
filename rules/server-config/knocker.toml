@@ -6,8 +6,8 @@
 # sleepevent: higher = more often (default 1.0, about 1 in 5 nights).
 [serverandclient]
 story = false
-rarity = 10.0
+rarity = 50.0
 spawn_sound = false
-inactivity = 10.0
-sleepevent = 0.05
+inactivity = 50.0
+sleepevent = 0.01
 first_load = false
