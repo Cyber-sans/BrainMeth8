@@ -129,7 +129,7 @@ cp "$BOMD_CONFIG_SOURCE" "$BOMD_CONFIG_DEST"
 # First boot creates the TOML; redeploy afterwards to apply this tuning.
 python3 ./scripts/tune-wither-reincarnated.py --data-root "$DATA_DIR"
 
-# The Knocker: rare encounters regardless of the world's Hard setting.
+# The Knocker: extremely rare encounters (story mode off so rarity applies).
 KNOCKER_CONFIG_SOURCE="$ROOT/rules/server-config/knocker.toml"
 KNOCKER_CONFIG_DEST="$DATA_DIR/config/knocker.toml"
 mkdir -p "$(dirname "$KNOCKER_CONFIG_DEST")"

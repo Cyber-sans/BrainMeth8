@@ -1,10 +1,13 @@
 # The Knocker 1.5.2 (NeoForge 1.21.1) configuration.
 # Uses the generated 1.5.2 schema; the old "server and client"
 # spawn_rate/respect_difficulty fields are no longer recognized.
+# Dec 2026: made extremely rare. Story mode is off because it ignores
+# rarity/inactivity. rarity and inactivity: higher = rarer (default 1.0).
+# sleepevent: higher = more often (default 1.0, about 1 in 5 nights).
 [serverandclient]
-story = true
-rarity = 0.1
+story = false
+rarity = 10.0
 spawn_sound = false
-inactivity = 0.2
-sleepevent = 0.2
+inactivity = 10.0
+sleepevent = 0.05
 first_load = false
