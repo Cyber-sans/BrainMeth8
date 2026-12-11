@@ -3,6 +3,7 @@
 
 Disable destructiveness; scale +0.5/day to 200. Clamp levels above 200.
 Great rebalance: 2.5x max health, less gear, no random neutral aggression.
+Dec 2026: damage/speed/projectile/explosion scaling reaches its full value at 200; weapon chance 40%.
 """
 from __future__ import annotations
 import tomllib
@@ -20,12 +21,15 @@ eq = cfg["equipment"]
 assert eq["Equipment Chance"] == "0.1 + min(difficulty * 0.3 / 200, 0.3)"
 assert eq["Additional Equipment Chance"] == "0.2 + min(difficulty * 0.2 / 200, 0.2)"
 assert eq["Enchanting Chance"] == "0.2 + min(difficulty * 0.2 / 200, 0.2)"
-assert eq["Main Hand Item Chance"] == "0.1 + min(difficulty * 0.15 / 200, 0.15)"
+assert eq["Main Hand Item Chance"] == "0.1 + min(difficulty * 0.3 / 200, 0.3)"
 assert eq["Enchanting Calc"][-1] == "200;random_integer(10, 20)"
 import json as _json
 attrs = _json.loads((root / "rules/brainmeth-rules/data/improvedmobs/improvedmobs/config/attributes.json").read_text())
 assert attrs["attributes"]["minecraft:generic.max_health"] == {"operation": "add_multiplied_base", "value": "min(difficulty * 1.5 / 200, 1.5)"}
-assert attrs["attributes"]["minecraft:generic.attack_damage"]["value"] == "min(difficulty * 3 / 250, 3)"
+assert attrs["attributes"]["minecraft:generic.attack_damage"]["value"] == "min(difficulty * 3 / 200, 3)"
+assert attrs["attributes"]["minecraft:generic.movement_speed"]["value"] == "min(difficulty * 0.1 / 200, 0.1)"
+assert attrs["additional"]["PROJECTILE_DAMAGE_MULTIPLIER"] == "1 + min(difficulty * 2 / 200, 2)"
+assert attrs["additional"]["EXPLOSION_DAMAGE_MULTIPLIER"] == "1 + min(difficulty * 2 / 200, 2)"
 items = cfg["equipment"]["Item Use Blacklist"]
 assert len(items) == len(set(items))
 assert {
@@ -46,4 +50,4 @@ assert "improved-mobs" in sides["server"]
 deploy = (root / "scripts/deploy.sh").read_text()
 assert 'IMPROVED_MOBS_CONFIG_DEST="$DATA_DIR/config/improvedmobs/common.toml"' in deploy
 assert 'cp "$IMPROVED_MOBS_CONFIG_SOURCE" "$IMPROVED_MOBS_CONFIG_DEST"' in deploy
-print("Improved Mobs validated: 0.5/day growth; 200 ceiling; 2.5x health; reduced gear; 0.5% neutral aggro; destructive additions disabled.")
+print("Improved Mobs validated: 0.5/day growth; 200 ceiling; 2.5x health, 4x damage at cap; 40% weapons; 0.5% neutral aggro; destructive additions disabled.")

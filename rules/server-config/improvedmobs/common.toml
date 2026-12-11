@@ -34,9 +34,9 @@
   "supplementaries:bomb",
   "supplementaries:bomb_blue"
 ]
-# Armour 40%, extra pieces 40%, enchanted 40% at levels 10-20, weapon 25% (all at difficulty 200).
+# Armour 40%, extra pieces 40%, enchanted 40% at levels 10-20, weapon 40% (all at difficulty 200).
 "Equipment Chance" = "0.1 + min(difficulty * 0.3 / 200, 0.3)"
 "Additional Equipment Chance" = "0.2 + min(difficulty * 0.2 / 200, 0.2)"
 "Enchanting Chance" = "0.2 + min(difficulty * 0.2 / 200, 0.2)"
-"Main Hand Item Chance" = "0.1 + min(difficulty * 0.15 / 200, 0.15)"
+"Main Hand Item Chance" = "0.1 + min(difficulty * 0.3 / 200, 0.3)"
 "Enchanting Calc" = ["0;random_integer(1, 5)", "50;random_integer(3, 10)", "100;random_integer(5, 15)", "200;random_integer(10, 20)"]
