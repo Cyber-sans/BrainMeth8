@@ -20,7 +20,7 @@ com_o,com_r=read("common_objs.json"),read("common_rews.json")
 leg_o,leg_r=read("legendary_objs.json"),read("legendary_rews.json")
 myth_o,myth_r=read("mythic_objs.json"),read("mythic_rews.json")
 assert (len(com_o["content"]),len(com_r["content"]))==(60,60)
-assert (len(leg_o["content"]),len(leg_r["content"]))==(8,52)
+assert (len(leg_o["content"]),len(leg_r["content"]))==(9,52)
 assert (len(myth_o["content"]),len(myth_r["content"]))==(2,2)
 kinds={"common","legendary","plushie","trophy"}
 for tier,(objs,rews) in {"common":(com_o,com_r),"legendary":(leg_o,leg_r),"mythic":(myth_o,myth_r)}.items():
@@ -208,13 +208,16 @@ for pool in (leg_o,myth_o):
             assert f'brainmethbounty grant "%PLAYER_NAME%" mystery_common_{n}' in excludes
 
 
-assert sum(e["markers"]==["legendary"] for e in leg_o["content"].values())==8
+assert sum(e["markers"]==["legendary"] for e in leg_o["content"].values())==9
+# Dec 2026: Music Disc 5 x3 (ancient city fragments only, unfarmable) for one roll.
 # Heart of the Deep was removed: Warden farms made it a free legendary.
 # A Heavy Core (ominous vaults only, unfarmable) replaces it for one roll.
 core=leg_o["content"]["heavy_core"]
 assert core["content"]=="minecraft:heavy_core" and core["name"]=="The Ominous Core"
 assert core["amount"]=={"min":1,"max":1} and core["unitWorth"]==45000
 assert "heart_of_the_deep" not in leg_o["content"]
+disc=leg_o["content"]["disc_five"]
+assert (disc["content"],disc["name"],disc["amount"],disc["unitWorth"])==("minecraft:music_disc_5","Echoes of the Deep",{"min":3,"max":3},15000)
 assert all(x["content"]!="deeperdarker:heart_of_the_deep" for x in leg_o["content"].values())
 assert sum(e["markers"]==["legendary"] for e in leg_r["content"].values())==52
 special_command='brainmethbounty grant "%PLAYER_NAME%" rare_seal_five_legendary'
@@ -481,4 +484,4 @@ assert 'board.pop("globalBoardState",None)' in config
 assert '"reverseMatchingAlgorithm":False' in config
 assert not (dp/"recipe/bountyboard.json").exists()
 assert not (root/"custom-mods/brainmeth-core/src/main/java/dev/cybersans/brainmeth/BrainmethBountyBoards.java").exists()
-print(f"Brainmeth Bountiful verified: 60 Common, 8 Legendary, 2 Mythic objectives; two random shipment pools, one fixed collector pool; starting odds {rates}.")
+print(f"Brainmeth Bountiful verified: 60 Common, 9 Legendary, 2 Mythic objectives; two random shipment pools, one fixed collector pool; starting odds {rates}.")
