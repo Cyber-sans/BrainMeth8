@@ -101,8 +101,8 @@ Pearlescent Froglights **64→32**, and Tube Coral Blocks **64→32**.
 Ordinary construction-resource shipments retain their earlier amounts.
 
 
-**Legendary (10):** Ancient Anima, Blazing Eye, Obsidian Heart, Void Thorn
-and a Heavy Core (one Legendary each), 3 Nether Stars, 3 Music Disc 5s and
+**Legendary (9):** Ancient Anima, Blazing Eye, Obsidian Heart, Void Thorn
+and a Heavy Core (one Legendary each), 3 Nether Stars and
 4 Enchanted Golden Apples (one Legendary each), the Four Calamities Seal
 (six Legendaries) and **one Dragon Egg** (six Legendaries). The Dragon Egg is
 a repeatable delivery: it is consumed on redemption like other objectives
