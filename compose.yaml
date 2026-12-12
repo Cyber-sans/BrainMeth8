@@ -180,10 +180,12 @@ services:
     environment:
       ALLOWANCE_DAY_START: "${ALLOWANCE_DAY_START:-9}"
       ALLOWANCE_NIGHT_START: "${ALLOWANCE_NIGHT_START:-0}"
+      # UK clock with summer time; the host itself runs on UTC.
+      TZ: "Europe/London"
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
       - ./scripts:/scripts:ro
-      - /etc/localtime:/etc/localtime:ro
+      - /usr/share/zoneinfo:/usr/share/zoneinfo:ro
     logging:
       driver: json-file
       options:
