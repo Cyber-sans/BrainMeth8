@@ -28,6 +28,8 @@ attrs = _json.loads((root / "rules/brainmeth-rules/data/improvedmobs/improvedmob
 assert attrs["attributes"]["minecraft:generic.max_health"] == {"operation": "add_multiplied_base", "value": "min(difficulty * 1.5 / 200, 1.5)"}
 assert attrs["attributes"]["minecraft:generic.attack_damage"]["value"] == "min(difficulty * 3 / 200, 3)"
 assert attrs["attributes"]["minecraft:generic.movement_speed"]["value"] == "min(difficulty * 0.1 / 200, 0.1)"
+# Dec 2026: mobs may be up to 10% smaller but never bigger, so 2-block-tall farms and tunnels fit every mob.
+assert attrs["attributes"]["minecraft:generic.scale"] == {"operation": "add_multiplied_base", "value": "random(-0.1, 0)"}
 assert attrs["additional"]["PROJECTILE_DAMAGE_MULTIPLIER"] == "1 + min(difficulty * 2 / 200, 2)"
 assert attrs["additional"]["EXPLOSION_DAMAGE_MULTIPLIER"] == "1 + min(difficulty * 2 / 200, 2)"
 items = cfg["equipment"]["Item Use Blacklist"]
