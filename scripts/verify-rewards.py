@@ -51,7 +51,7 @@ expected = {
     # Great rebalance legendary rewards.
     "uncommon/gamer_girl_bathwater": ("minecraft:splash_potion", 1, "gamer_girl_bathwater"),
     "uncommon/anti_gravity_boots": ("minecraft:iron_boots", 1, "anti_gravity_boots"),
-    "uncommon/magneto_repulsion_device": ("minecraft:lightning_rod", 1, "magneto_repulsion_device"),
+    "uncommon/magneto_repulsion_device": ("minecraft:lightning_rod", 3, "magneto_repulsion_device"),  # Dec 2026: three per win
     "uncommon/thors_hammer": ("minecraft:mace", 1, "thors_hammer"),
     "uncommon/splash_std": ("minecraft:splash_potion", 1, "splash_std"),
     "uncommon/captain_americas_shield": ("minecraft:shield", 1, "captain_americas_shield"),
@@ -115,7 +115,7 @@ for name, (base_item, amount, marker) in expected.items():
         assert len(all_pages) > 250
         assert "WORKING MEN OF ALL COUNTRIES" in "".join(json.loads(page)["text"] for page in all_pages)
         continue
-    rolls = amount if name in {"uncommon/splash_binding", "uncommon/splash_vanishing", "uncommon/splash_coronavirus", "uncommon/splash_stiff_neck"} else 1
+    rolls = amount if name in {"uncommon/splash_binding", "uncommon/splash_vanishing", "uncommon/splash_coronavirus", "uncommon/splash_stiff_neck", "uncommon/magneto_repulsion_device"} else 1
     assert pools[0]["rolls"] == rolls, name
     entries = pools[0]["entries"]
     assert len(entries) == 1 and entries[0]["name"] == base_item
