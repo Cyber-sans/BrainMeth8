@@ -16,7 +16,7 @@ import net.minecraft.server.level.ServerPlayer;
 /**
  * Creative inventory packets can manufacture arbitrary items without opening
  * the vanilla GUI. Refuse those packets during the potion's single second;
- * normal block placement stays Creative and consumes no held blocks.
+ * the potion also turns off instabuild, so placing blocks uses them up.
  *
  * Middle-clicking a slot (ClickType.CLONE) is handled entirely on the server:
  * in Creative it copies the clicked stack onto the cursor at full stack size.

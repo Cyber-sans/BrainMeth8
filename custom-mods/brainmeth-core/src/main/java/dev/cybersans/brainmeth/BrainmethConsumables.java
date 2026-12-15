@@ -338,6 +338,12 @@ public final class BrainmethConsumables {
                 // Lock the client Creative inventory before changing gamemode.
                 PacketDistributor.sendToPlayer(player, new GodInventoryLock(true));
                 player.setGameMode(GameType.CREATIVE);
+                // Creative flight and invulnerability, but nothing for free:
+                // without instabuild every placement, throw or bucket uses up
+                // the real item, so a shulker (or anything else) can't be
+                // placed over and over to copy what's inside it.
+                player.getAbilities().instabuild = false;
+                player.onUpdateAbilities();
                 godTitle(player, "GOD MODE ACTIVATED", "");
                 org.slf4j.LoggerFactory.getLogger(BrainmethCore.MOD_ID)
                     .info("Creative Potion true Creative activated for {}", player.getGameProfile().getName());
@@ -495,7 +501,7 @@ public final class BrainmethConsumables {
     public static void onBlockBroken(BlockEvent.BreakEvent event) {
         if (event.isCanceled() || !(event.getLevel() instanceof ServerLevel level)
             || !(event.getPlayer() instanceof ServerPlayer player)
-            || !player.getAbilities().instabuild) return;
+            || !(player.getAbilities().instabuild || player.isCreative())) return;
         ensureTntLoaded(level.getServer());
         Set<Long> positions = fakeBlocks.get(level.dimension().location().toString());
         if (positions != null && positions.remove(event.getPos().asLong()))
