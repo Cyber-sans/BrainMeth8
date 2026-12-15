@@ -85,7 +85,7 @@ The Extinguishing Grimoire has been removed from the design. The old Repulsion G
 - Potion of Everything: a fixed selection of beneficial effects for 3 minutes, plus instant heal/saturation.
 - Shrinking Potion: sets player size to 0.2x for **10 real minutes**.
 - Growing Potion: sets player size to 2x for **10 real minutes**.
-- Creative Potion: **2 real seconds**, granting flight and invulnerability without switching
+- Creative Potion (RETIRED Dec 2026 after a duplication exploit; no longer in any pool, and drinking one does nothing): **2 real seconds**, granting flight and invulnerability without switching
   gamemode or unlocking Creative inventory. No infinite blocks/items; slow falling for 8 seconds after.
 - Compressed TNT: delayed explosion energy equivalent to ten ordinary TNT blocks;
   explosion radius scales as the cube root of energy, rather than multiplying radius by ten.

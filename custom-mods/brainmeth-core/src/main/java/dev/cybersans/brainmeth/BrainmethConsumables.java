@@ -90,6 +90,7 @@ public final class BrainmethConsumables {
     private static final int GOD_BUILDUP_TICKS = 5 * 20;
     private static final int GOD_COUNTDOWN_TICKS = 3 * 20;
     private static final int GOD_CREATIVE_TICKS = 20;
+    private static final boolean CREATIVE_POTION_ENABLED = false;
     private static final String SCALE_END = "brainmeth_scale_ends";
     private static final String SCALE_AMOUNT = "brainmeth_scale_factor";
     private static final String CREATIVE_END = "brainmeth_creative_ends"; // Legacy potion marker
@@ -179,6 +180,11 @@ public final class BrainmethConsumables {
         if (!(event.getEntity() instanceof ServerPlayer player)
             || !event.getItem().is(Items.POTION)
             || !"potion_creative".equals(kind(event.getItem()))) return;
+        // Retired: duplicated en masse, so leftover bottles are just water now.
+        if (!CREATIVE_POTION_ENABLED) {
+            player.displayClientMessage(Component.literal("The Creative Potion has been retired. It does nothing now."), true);
+            return;
+        }
         if (player.gameMode.getGameModeForPlayer() == GameType.SURVIVAL
             && !player.getPersistentData().contains(GOD_PHASE)
             && !player.getPersistentData().contains(CREATIVE_END)) {

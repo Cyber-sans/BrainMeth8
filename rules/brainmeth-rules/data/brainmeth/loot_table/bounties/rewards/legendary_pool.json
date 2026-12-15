@@ -46,10 +46,6 @@
         },
         {
           "type": "minecraft:loot_table",
-          "value": "brainmeth:rewards/uncommon/potion_creative"
-        },
-        {
-          "type": "minecraft:loot_table",
           "value": "brainmeth:rewards/uncommon/super_tnt"
         },
         {

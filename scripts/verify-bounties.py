@@ -20,7 +20,7 @@ com_o,com_r=read("common_objs.json"),read("common_rews.json")
 leg_o,leg_r=read("legendary_objs.json"),read("legendary_rews.json")
 myth_o,myth_r=read("mythic_objs.json"),read("mythic_rews.json")
 assert (len(com_o["content"]),len(com_r["content"]))==(60,60)
-assert (len(leg_o["content"]),len(leg_r["content"]))==(9,52)
+assert (len(leg_o["content"]),len(leg_r["content"]))==(9,51)
 assert (len(myth_o["content"]),len(myth_r["content"]))==(2,2)
 kinds={"common","legendary","plushie","trophy"}
 for tier,(objs,rews) in {"common":(com_o,com_r),"legendary":(leg_o,leg_r),"mythic":(myth_o,myth_r)}.items():
@@ -221,7 +221,7 @@ assert "disc_five" not in leg_o["content"]  # Echoes of the Deep was dropped
 hoard=leg_o["content"]["golden_hoard"]
 assert (hoard["content"],hoard["name"],hoard["amount"],hoard["unitWorth"])==("minecraft:enchanted_golden_apple","The Golden Hoard",{"min":4,"max":4},11250)
 assert all(x["content"]!="deeperdarker:heart_of_the_deep" for x in leg_o["content"].values())
-assert sum(e["markers"]==["legendary"] for e in leg_r["content"].values())==52
+assert sum(e["markers"]==["legendary"] for e in leg_r["content"].values())==51
 special_command='brainmethbounty grant "%PLAYER_NAME%" rare_seal_five_legendary'
 normal_command='brainmethbounty grant "%PLAYER_NAME%" mystery_legendary'
 seal_reward=leg_r["content"]["seal_five_legendary"]
@@ -281,11 +281,11 @@ for old in ("red_savanna_grape","dark_cherry","coffee_beans","dried_oolong_tea")
 # generation. At reputation 0 its native rarity weights are COMMON=1024,
 # RARE=256 and EPIC=128 (no scaling penalty at zero reputation).
 assert com_r["weightMult"]==1 and myth_r["weightMult"]==0.11  # keeps Mythic at ~1% after Legendary was made rarer
-# 50 regular (39 + 11 great-rebalance items) + Seal weight 5 + Dragon Egg weight 6 = 61.
+# 49 regular (39 + 11 great-rebalance items, minus the removed Creative Potion) + Seal weight 5 + Dragon Egg weight 6 = 60.
 # Great rebalance: Legendary rewards made rarer, about 25% of bounty rewards
 # (was ~49% at weightMult 160/50 with 41 entries).
 assert abs(leg_r["weightMult"]-1.15)<1e-9
-assert sum(e["weightMult"] for e in leg_r["content"].values())==61
+assert sum(e["weightMult"] for e in leg_r["content"].values())==60
 assert (com_o["weightMult"],leg_o["weightMult"],myth_o["weightMult"])==(1,4,0.16)
 weights={
     "common":com_r["weightMult"]*1024*sum(e["weightMult"] for e in com_r["content"].values())/len(com_r["content"]),
@@ -332,7 +332,7 @@ for pool in (("common",["common","uncommon"]),("legendary",["rare"])):
         folder=loots/directory
         assert folder.is_dir()
         assert all(json.loads(f.read_text())["type"]=="minecraft:generic" for f in folder.glob("*.json"))
-assert len(expected_common)==42 and len(expected_legendary)==50
+assert len(expected_common)==42 and len(expected_legendary)==49
 # Decorative bundles are actual available modded/vanilla item IDs. Every
 # component is an independent pool so the player receives all promised stacks.
 new_bundles={
