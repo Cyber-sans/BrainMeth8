@@ -12,6 +12,7 @@
   ],
   "server": [
     "BrainmethBoardPickupMixin",
+    "BrainmethBoardSelectGuardMixin",
     "BrainmethMinecartSpeedMixin",
     "BrainmethCreativeInventoryGuardMixin"
   ],

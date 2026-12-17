@@ -21,7 +21,18 @@ public final class BrainmethBountyTakeLimit {
     private static final Map<UUID, Record> TAKEN = new HashMap<>();
     private static MinecraftServer loaded;
     private record Record(long day, int count) {}
+    /** Bountiful's board menu: 21 bounty slots (0-20), then 3 decree slots (21-23). */
+    public static final int BOUNTY_SLOTS = 21;
     private BrainmethBountyTakeLimit() {}
+
+    /** Bountiful's SelectBounty packet copies slot {@code index} into the board's
+     * hidden "active" slot (-1) as the same ItemStack object, and taking from that
+     * slot is never checked. Selecting a decree slot (21-23) therefore hands the
+     * player a decree that also stays on the board: a duplicate. Only real bounty
+     * slots may ever be selected. */
+    public static boolean mayBeSelected(int index) {
+        return index >= 0 && index < BOUNTY_SLOTS;
+    }
 
     public static boolean isBrainmethBoard(AbstractContainerMenu menu, int slotIndex) {
         if (!menu.getClass().getName().equals("io.ejekta.bountiful.content.gui.BoardScreenHandler")

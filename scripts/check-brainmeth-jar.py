@@ -64,4 +64,9 @@ with zipfile.ZipFile(jar) as archive:
         sys.exit("Blimp half-speed mixin is not registered")
     if "BrainmethWineTooltipMixin" not in mixin_config.get("client", []):
         sys.exit("Wine tooltip mixin is not registered")
+    # Bountiful decree duplication guard: SelectBounty may only select bounty slots 0-20.
+    if "BrainmethBoardSelectGuardMixin" not in mixin_config.get("server", []):
+        sys.exit("Bounty board select guard mixin is not registered")
+    if "dev/cybersans/brainmeth/mixin/BrainmethBoardSelectGuardMixin.class" not in archive.namelist():
+        sys.exit("Missing compiled bounty board select guard mixin")
 print(f"PASS: NeoForge mod descriptor and Java entrypoint verified: {jar}")
