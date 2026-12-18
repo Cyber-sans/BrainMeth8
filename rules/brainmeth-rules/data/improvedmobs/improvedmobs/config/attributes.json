@@ -16,10 +16,6 @@
     "minecraft:generic.movement_speed": {
       "operation": "add_value",
       "value": "min(difficulty * 0.1 / 200, 0.1)"
-    },
-    "minecraft:generic.scale": {
-      "operation": "add_multiplied_base",
-      "value": "random(-0.1, 0)"
     }
   }
 }
