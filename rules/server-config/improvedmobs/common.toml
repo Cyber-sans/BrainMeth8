@@ -34,9 +34,25 @@
   "supplementaries:bomb",
   "supplementaries:bomb_blue"
 ]
+# Per-mob item-use blacklist (<entity;item>). Setting this replaces upstream's defaults, so they are kept here.
+# Dec 2026 (general balancing): zombified piglins never throw splash or lingering potions.
+"Entity Item Use Blacklist" = [
+  "minecraft:skeleton;BOW",
+  "minecraft:wither_skeleton;BOW",
+  "minecraft:stray;BOW",
+  "minecraft:illusioner;BOW",
+  "minecraft:drowned;TRIDENT",
+  "minecraft:piglin;CROSSBOW",
+  "minecraft:pillager;CROSSBOW",
+  "minecraft:snow_golem;minecraft:snowball",
+  "minecraft:zombified_piglin;minecraft:splash_potion",
+  "minecraft:zombified_piglin;minecraft:lingering_potion"
+]
 # Armour 40%, extra pieces 40%, enchanted 40% at levels 10-20, weapon 40% (all at difficulty 200).
 "Equipment Chance" = "0.1 + min(difficulty * 0.3 / 200, 0.3)"
 "Additional Equipment Chance" = "0.2 + min(difficulty * 0.2 / 200, 0.2)"
 "Enchanting Chance" = "0.2 + min(difficulty * 0.2 / 200, 0.2)"
 "Main Hand Item Chance" = "0.1 + min(difficulty * 0.3 / 200, 0.3)"
 "Enchanting Calc" = ["0;random_integer(1, 5)", "50;random_integer(3, 10)", "100;random_integer(5, 15)", "200;random_integer(10, 20)"]
+# Dec 2026 (general balancing): no Thorns on mob gear.
+"Enchanting Blacklist" = ["minecraft:thorns"]

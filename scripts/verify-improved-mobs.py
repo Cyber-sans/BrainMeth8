@@ -23,6 +23,8 @@ assert eq["Additional Equipment Chance"] == "0.2 + min(difficulty * 0.2 / 200, 0
 assert eq["Enchanting Chance"] == "0.2 + min(difficulty * 0.2 / 200, 0.2)"
 assert eq["Main Hand Item Chance"] == "0.1 + min(difficulty * 0.3 / 200, 0.3)"
 assert eq["Enchanting Calc"][-1] == "200;random_integer(10, 20)"
+# Dec 2026: mob gear never gets Thorns.
+assert eq["Enchanting Blacklist"] == ["minecraft:thorns"], eq.get("Enchanting Blacklist")
 import json as _json
 attrs = _json.loads((root / "rules/brainmeth-rules/data/improvedmobs/improvedmobs/config/attributes.json").read_text())
 assert attrs["attributes"]["minecraft:generic.max_health"] == {"operation": "add_multiplied_base", "value": "min(difficulty * 1.5 / 200, 1.5)"}
@@ -44,6 +46,23 @@ assert {
     "supplementaries:bomb_blue",
 } <= set(items)
 
+entity_use = eq["Entity Item Use Blacklist"]
+assert len(entity_use) == len(set(entity_use))
+assert all(len(e.split(";")) == 2 for e in entity_use), entity_use
+# Upstream defaults must survive (setting the key replaces them).
+assert {
+    "minecraft:skeleton;BOW",
+    "minecraft:wither_skeleton;BOW",
+    "minecraft:stray;BOW",
+    "minecraft:illusioner;BOW",
+    "minecraft:drowned;TRIDENT",
+    "minecraft:piglin;CROSSBOW",
+    "minecraft:pillager;CROSSBOW",
+    "minecraft:snow_golem;minecraft:snowball",
+} <= set(entity_use)
+# Dec 2026: zombified piglins never throw splash or lingering potions.
+assert {"minecraft:zombified_piglin;minecraft:splash_potion", "minecraft:zombified_piglin;minecraft:lingering_potion"} <= set(entity_use)
+
 mods = (root / "pack/base-mods.txt").read_text()
 assert "https://modrinth.com/mod/improved-mobs/version/bgyn3PYl" in mods
 import json
@@ -52,4 +71,4 @@ assert "improved-mobs" in sides["server"]
 deploy = (root / "scripts/deploy.sh").read_text()
 assert 'IMPROVED_MOBS_CONFIG_DEST="$DATA_DIR/config/improvedmobs/common.toml"' in deploy
 assert 'cp "$IMPROVED_MOBS_CONFIG_SOURCE" "$IMPROVED_MOBS_CONFIG_DEST"' in deploy
-print("Improved Mobs validated: 0.5/day growth; 200 ceiling; 2.5x health, 4x damage at cap; 40% weapons; 0.5% neutral aggro; destructive additions disabled.")
+print("Improved Mobs validated: 0.5/day growth; 200 ceiling; 2.5x health, 4x damage at cap; 40% weapons; 0.5% neutral aggro; destructive additions disabled; zombified piglins never throw potions; no Thorns on mob gear.")
